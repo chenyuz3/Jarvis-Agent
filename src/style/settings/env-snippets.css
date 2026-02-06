@@ -1,0 +1,348 @@
+/* Context Limits Styles */
+.jarvis-agent-context-limits-container {
+  margin-top: 16px;
+}
+
+.jarvis-agent-context-limits-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  margin-top: 16px;
+  padding: 0 12px;
+}
+
+.jarvis-agent-context-limits-label {
+  font-size: var(--font-ui-small);
+  color: var(--text-muted);
+  font-weight: var(--font-medium);
+}
+
+.jarvis-agent-context-limits-desc {
+  font-size: var(--font-ui-smaller);
+  color: var(--text-muted);
+  padding: 0 12px;
+  margin-bottom: 8px;
+}
+
+.jarvis-agent-context-limits-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.jarvis-agent-context-limits-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px;
+  background: var(--background-secondary);
+  border-radius: 6px;
+  transition: background-color 0.2s;
+}
+
+.jarvis-agent-context-limits-item:hover {
+  background: var(--background-modifier-hover);
+}
+
+.jarvis-agent-context-limits-model {
+  font-family: var(--font-monospace);
+  font-size: var(--font-ui-small);
+  color: var(--text-normal);
+  flex: 1;
+  min-width: 0;
+  word-break: break-all;
+}
+
+.jarvis-agent-context-limits-input-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin-left: 16px;
+  flex-shrink: 0;
+}
+
+.jarvis-agent-context-limits-input {
+  width: 80px;
+  padding: 4px 8px;
+  font-size: var(--font-ui-small);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 4px;
+  background: var(--background-primary);
+  color: var(--text-normal);
+}
+
+.jarvis-agent-context-limits-input:focus {
+  border-color: var(--interactive-accent);
+  outline: none;
+}
+
+.jarvis-agent-context-limits-input.jarvis-agent-input-error {
+  border-color: var(--text-error);
+}
+
+.jarvis-agent-context-limit-validation {
+  display: none;
+  font-size: var(--font-ui-smaller);
+  color: var(--text-error);
+  margin-top: 4px;
+}
+
+/* Environment Snippets Styles */
+.jarvis-agent-env-snippets-container {
+  margin-top: 16px;
+}
+
+.jarvis-agent-snippet-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  margin-top: 16px;
+  padding: 0 12px;
+}
+
+.jarvis-agent-snippet-label {
+  font-size: var(--font-ui-small);
+  color: var(--text-muted);
+  font-weight: var(--font-medium);
+}
+
+.jarvis-agent-save-env-btn {
+  padding: 6px 16px;
+  font-size: 13px;
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.jarvis-agent-save-env-btn:hover {
+  opacity: 0.9;
+}
+
+.jarvis-agent-snippet-empty {
+  padding: 20px;
+  text-align: center;
+  color: var(--text-muted);
+  background: var(--background-secondary);
+  border-radius: 6px;
+  margin-top: 8px;
+}
+
+.jarvis-agent-snippet-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.jarvis-agent-snippet-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px;
+  background: var(--background-secondary);
+  border-radius: 6px;
+  transition: background-color 0.2s;
+}
+
+.jarvis-agent-snippet-item:hover {
+  background: var(--background-modifier-hover);
+}
+
+.jarvis-agent-snippet-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.jarvis-agent-snippet-name {
+  font-weight: 600;
+  margin-bottom: 4px;
+  word-break: break-word;
+}
+
+.jarvis-agent-snippet-description {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.jarvis-agent-snippet-actions {
+  display: flex;
+  gap: 4px;
+  margin-left: 16px;
+  flex-shrink: 0;
+}
+
+.jarvis-agent-restore-snippet-btn {
+  padding: 4px 12px;
+  font-size: 12px;
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.jarvis-agent-restore-snippet-btn:hover {
+  opacity: 0.9;
+}
+
+.jarvis-agent-edit-snippet-btn {
+  padding: 4px 12px;
+  font-size: 12px;
+  background: var(--background-modifier-border);
+  color: var(--text-normal);
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.jarvis-agent-edit-snippet-btn:hover {
+  background: var(--background-modifier-border-hover);
+}
+
+.jarvis-agent-delete-snippet-btn {
+  padding: 4px 12px;
+  font-size: 12px;
+  background: var(--background-modifier-error);
+  color: var(--text-on-accent);
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.jarvis-agent-delete-snippet-btn:hover {
+  opacity: 0.9;
+}
+
+/* Env Snippet Modal */
+.jarvis-agent-env-snippet-modal .modal-content {
+  max-width: 550px;
+  width: 550px;
+  padding: 16px;
+}
+
+.jarvis-agent-env-snippet-modal h2 {
+  margin: 0 0 16px 0;
+}
+
+.jarvis-agent-env-snippet-modal .setting-item {
+  padding: 8px 0;
+  margin: 0;
+}
+
+.jarvis-agent-env-snippet-modal .setting-item-info {
+  margin-bottom: 4px;
+}
+
+/* Full-width env vars textarea setting */
+.jarvis-agent-env-snippet-setting {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.jarvis-agent-env-snippet-setting .setting-item-info {
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+.jarvis-agent-env-snippet-control {
+  width: 100%;
+}
+
+.jarvis-agent-env-snippet-control textarea {
+  width: 100%;
+  min-width: 100%;
+  font-family: var(--font-monospace);
+  font-size: 12px;
+  resize: vertical;
+}
+
+.jarvis-agent-snippet-preview {
+  margin: 8px 0;
+  padding: 6px;
+  background: var(--background-secondary);
+  border-radius: 6px;
+}
+
+.jarvis-agent-env-preview {
+  background: var(--background-primary);
+  padding: 6px;
+  border-radius: 4px;
+  font-family: var(--font-monospace);
+  font-size: 11px;
+  line-height: 1.3;
+  white-space: pre-wrap;
+  word-break: break-all;
+  color: var(--text-muted);
+  max-height: 120px;
+  overflow-y: auto;
+  margin: 0;
+}
+
+.jarvis-agent-snippet-buttons {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+  justify-content: flex-end;
+}
+
+.jarvis-agent-cancel-btn,
+.jarvis-agent-save-btn {
+  padding: 6px 16px;
+  font-size: 13px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.jarvis-agent-cancel-btn {
+  background: var(--background-modifier-border);
+  color: var(--text-normal);
+}
+
+.jarvis-agent-cancel-btn:hover {
+  background: var(--background-modifier-border-hover);
+}
+
+.jarvis-agent-save-btn {
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+}
+
+.jarvis-agent-save-btn:hover {
+  opacity: 0.9;
+}
+
+/* Context limits section in snippet modal */
+.jarvis-agent-snippet-context-limits {
+  margin-top: 1em;
+}
+
+.jarvis-agent-snippet-context-limits .setting-item-description {
+  margin-bottom: 0.5em;
+}
+
+.jarvis-agent-snippet-limit-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  margin-bottom: 0.25em;
+}
+
+.jarvis-agent-snippet-limit-model {
+  font-family: var(--font-monospace);
+  font-size: var(--font-ui-small);
+}
+
+.jarvis-agent-snippet-limit-spacer {
+  flex: 1;
+}
+
+.jarvis-agent-snippet-limit-input {
+  width: 80px;
+}

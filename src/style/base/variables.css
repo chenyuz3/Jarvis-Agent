@@ -1,0 +1,8 @@
+/* Brand & semantic color tokens */
+.jarvis-agent-container {
+  --jarvis-agent-brand: #D97757;
+  --jarvis-agent-brand-rgb: 217, 119, 87;
+  --jarvis-agent-error: #dc3545;
+  --jarvis-agent-error-rgb: 220, 53, 69;
+  --jarvis-agent-compact: #5bc0de;
+}

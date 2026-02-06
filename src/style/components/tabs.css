@@ -1,0 +1,66 @@
+.jarvis-agent-tab-bar-container {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.jarvis-agent-tab-badges {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.jarvis-agent-tab-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  border: 2px solid var(--background-modifier-border);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  color: var(--text-muted);
+  background: var(--background-primary);
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.jarvis-agent-tab-badge:hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+.jarvis-agent-tab-badge-active {
+  border-color: var(--interactive-accent);
+  color: var(--text-normal);
+}
+
+.jarvis-agent-tab-badge-streaming {
+  border-color: var(--jarvis-agent-brand, #da7756);
+}
+
+.jarvis-agent-tab-badge-attention {
+  border-color: var(--text-error);
+}
+
+.jarvis-agent-tab-badge-idle {
+  border-color: var(--background-modifier-border);
+}
+
+.jarvis-agent-tab-content-container {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.jarvis-agent-tab-content {
+  position: relative; /* For scroll-to-bottom button positioning */
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}

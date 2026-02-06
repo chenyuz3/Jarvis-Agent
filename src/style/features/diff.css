@@ -1,0 +1,187 @@
+/* Write/Edit Diff Block - Subagent style */
+.jarvis-agent-write-edit-block {
+  margin: 4px 0;
+  background: transparent;
+  overflow: hidden;
+}
+
+.jarvis-agent-text-block+.jarvis-agent-write-edit-block {
+  margin-top: 8px;
+}
+
+.jarvis-agent-write-edit-block+.jarvis-agent-text-block {
+  margin-top: 8px;
+}
+
+.jarvis-agent-write-edit-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  cursor: pointer;
+  user-select: none;
+  background: transparent;
+  overflow: hidden;
+}
+
+.jarvis-agent-write-edit-icon {
+  width: 16px;
+  height: 16px;
+  color: var(--text-accent);
+  flex-shrink: 0;
+}
+
+.jarvis-agent-write-edit-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.jarvis-agent-write-edit-label {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-normal);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.jarvis-agent-write-edit-stats {
+  font-family: var(--font-monospace);
+  font-size: 11px;
+  flex-shrink: 0;
+}
+
+.jarvis-agent-write-edit-stats .added {
+  color: var(--color-green);
+}
+
+.jarvis-agent-write-edit-stats .removed {
+  color: var(--color-red);
+  margin-left: 4px;
+}
+
+.jarvis-agent-write-edit-status {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+/* Hide empty status on successful completion so stats align to right edge */
+.jarvis-agent-write-edit-block.done .jarvis-agent-write-edit-status:empty {
+  display: none;
+}
+
+.jarvis-agent-write-edit-status svg {
+  width: 16px;
+  height: 16px;
+}
+
+.jarvis-agent-write-edit-status.status-completed {
+  color: var(--color-green);
+}
+
+.jarvis-agent-write-edit-status.status-error,
+.jarvis-agent-write-edit-status.status-blocked {
+  color: var(--color-red);
+}
+
+.jarvis-agent-write-edit-content {
+  padding: 0;
+  background: transparent;
+  overflow: hidden;
+}
+
+.jarvis-agent-write-edit-diff-row {
+  display: flex;
+}
+
+.jarvis-agent-write-edit-diff {
+  flex: 1;
+  font-family: var(--font-monospace);
+  font-size: 12px;
+  line-height: 1.5;
+  background: transparent;
+  max-height: 300px;
+  overflow-y: auto;
+  overflow-x: auto;
+}
+
+.jarvis-agent-write-edit-loading,
+.jarvis-agent-write-edit-binary,
+.jarvis-agent-write-edit-error,
+.jarvis-agent-write-edit-done-text {
+  font-family: var(--font-monospace);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.jarvis-agent-write-edit-error {
+  color: var(--color-red);
+}
+
+/* Diff line styling */
+.jarvis-agent-diff-hunk {
+  margin-bottom: 4px;
+}
+
+.jarvis-agent-diff-line {
+  display: flex;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.jarvis-agent-diff-prefix {
+  flex-shrink: 0;
+  width: 16px;
+  text-align: center;
+  color: var(--text-muted);
+  user-select: none;
+}
+
+.jarvis-agent-diff-text {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Diff colors - NO strikethrough for Write/Edit blocks */
+.jarvis-agent-diff-equal {
+  color: var(--text-muted);
+}
+
+.jarvis-agent-diff-delete {
+  background: rgba(255, 80, 80, 0.25);
+  color: var(--text-normal);
+}
+
+.jarvis-agent-diff-delete .jarvis-agent-diff-prefix {
+  color: var(--color-red);
+}
+
+.jarvis-agent-diff-insert {
+  background: rgba(80, 200, 80, 0.25);
+  color: var(--text-normal);
+}
+
+.jarvis-agent-diff-insert .jarvis-agent-diff-prefix {
+  color: var(--color-green);
+}
+
+/* Hunk separator */
+.jarvis-agent-diff-separator {
+  color: var(--text-muted);
+  text-align: center;
+  padding: 4px 0;
+  font-style: italic;
+  border-top: 1px dashed var(--background-modifier-border);
+  border-bottom: 1px dashed var(--background-modifier-border);
+  margin: 8px 0;
+  font-size: 11px;
+}
+
+.jarvis-agent-diff-no-changes {
+  color: var(--text-muted);
+  font-style: italic;
+  padding: 8px;
+}

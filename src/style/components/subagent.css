@@ -1,0 +1,179 @@
+.jarvis-agent-subagent-list {
+  margin: 8px 0;
+}
+
+.jarvis-agent-text-block+.jarvis-agent-subagent-list {
+  margin-top: 8px;
+}
+
+.jarvis-agent-subagent-list+.jarvis-agent-text-block {
+  margin-top: 8px;
+}
+
+.jarvis-agent-tool-call+.jarvis-agent-subagent-list {
+  margin-top: 8px;
+}
+
+.jarvis-agent-subagent-list+.jarvis-agent-tool-call {
+  margin-top: 8px;
+}
+
+.jarvis-agent-subagent-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.jarvis-agent-subagent-icon {
+  display: flex;
+  align-items: center;
+  color: var(--interactive-accent);
+  flex-shrink: 0;
+}
+
+.jarvis-agent-subagent-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.jarvis-agent-subagent-label {
+  flex: 1;
+  font-family: var(--font-monospace);
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-normal);
+}
+
+.jarvis-agent-subagent-count {
+  font-size: 11px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.jarvis-agent-subagent-status {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.jarvis-agent-subagent-status svg {
+  width: 14px;
+  height: 14px;
+}
+
+.jarvis-agent-subagent-status.status-running {
+  color: var(--text-accent);
+}
+
+.jarvis-agent-subagent-status.status-completed {
+  color: var(--color-green);
+}
+
+.jarvis-agent-subagent-status.status-error {
+  color: var(--color-red);
+}
+
+/* Subagent content - border style (like thinking block) */
+.jarvis-agent-subagent-content {
+  padding: 4px 0;
+  padding-inline-start: 16px;
+  margin-inline-start: 7px;
+  border-inline-start: 2px solid var(--background-modifier-border);
+}
+
+.jarvis-agent-subagent-bullet {
+  color: var(--text-faint);
+  flex-shrink: 0;
+  font-size: 12px;
+  line-height: 1.4;
+  margin-inline-end: 4px;
+}
+
+.jarvis-agent-subagent-tool-item {
+  display: flex;
+  flex-direction: column;
+  padding: 2px 0;
+}
+
+.jarvis-agent-subagent-tool-row {
+  display: flex;
+  align-items: flex-start;
+}
+
+.jarvis-agent-subagent-tool-text {
+  font-family: var(--font-monospace);
+  font-size: 12px;
+  line-height: 1.4;
+  flex: 1;
+  color: var(--text-muted);
+}
+
+.jarvis-agent-subagent-tool-result {
+  display: flex;
+  align-items: baseline;
+  padding: 2px 0 0;
+  padding-inline-start: 8px;
+}
+
+.jarvis-agent-subagent-result-text {
+  font-family: var(--font-monospace);
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.4;
+  flex: 1;
+  white-space: pre-wrap;
+  overflow: hidden;
+  max-height: 2.8em;
+}
+
+.jarvis-agent-subagent-done {
+  display: flex;
+  align-items: flex-start;
+  padding: 2px 0;
+}
+
+.jarvis-agent-subagent-done-text {
+  font-family: var(--font-monospace);
+  font-size: 12px;
+  color: var(--text-faint);
+  font-weight: 500;
+}
+
+.jarvis-agent-subagent-status-text {
+  font-size: 11px;
+  font-family: var(--font-monospace);
+  color: var(--text-muted);
+  margin-inline-start: auto;
+  padding-inline-start: 8px;
+}
+
+.jarvis-agent-subagent-list.async .jarvis-agent-subagent-icon {
+  color: var(--interactive-accent);
+}
+
+.jarvis-agent-subagent-list.async.pending .jarvis-agent-subagent-status-text {
+  color: var(--text-muted);
+}
+
+.jarvis-agent-subagent-list.async.running .jarvis-agent-subagent-status-text {
+  color: var(--text-accent);
+}
+
+.jarvis-agent-subagent-list.async.awaiting .jarvis-agent-subagent-status-text {
+  color: var(--color-yellow);
+}
+
+.jarvis-agent-subagent-list.async.completed .jarvis-agent-subagent-status-text {
+  color: var(--color-green);
+}
+
+.jarvis-agent-subagent-list.async.error .jarvis-agent-subagent-status-text {
+  color: var(--color-red);
+}
+
+.jarvis-agent-subagent-list.async.orphaned .jarvis-agent-subagent-status-text {
+  color: var(--color-orange);
+}

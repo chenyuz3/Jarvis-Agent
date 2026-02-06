@@ -1,0 +1,180 @@
+/* @ Mention dropdown */
+.jarvis-agent-mention-dropdown {
+  display: none;
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  right: 0;
+  margin-bottom: 4px;
+  background: var(--background-secondary);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+  max-height: 250px;
+  overflow-y: auto;
+}
+
+.jarvis-agent-mention-dropdown.visible {
+  display: block;
+}
+
+/* Fixed positioning for inline editor */
+.jarvis-agent-mention-dropdown-fixed {
+  position: fixed;
+  z-index: 10001;
+}
+
+.jarvis-agent-mention-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: background 0.1s ease;
+}
+
+.jarvis-agent-mention-item:hover,
+.jarvis-agent-mention-item.selected {
+  background: var(--background-modifier-hover);
+}
+
+.jarvis-agent-mention-icon {
+  display: flex;
+  align-items: center;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.jarvis-agent-mention-icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.jarvis-agent-mention-path {
+  font-size: 13px;
+  color: var(--text-normal);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.jarvis-agent-mention-empty {
+  padding: 12px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+/* Scrollbar for mention dropdown */
+.jarvis-agent-mention-dropdown::-webkit-scrollbar {
+  width: 6px;
+}
+
+.jarvis-agent-mention-dropdown::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.jarvis-agent-mention-dropdown::-webkit-scrollbar-thumb {
+  background: var(--background-modifier-border);
+  border-radius: 3px;
+}
+
+/* MCP items in @-mention dropdown */
+.jarvis-agent-mention-item.mcp-server .jarvis-agent-mention-icon {
+  color: var(--interactive-accent);
+}
+
+.jarvis-agent-mention-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.jarvis-agent-mention-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--interactive-accent);
+}
+
+.jarvis-agent-mention-desc {
+  font-size: 11px;
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Context file items in @-mention dropdown */
+.jarvis-agent-mention-item.context-file .jarvis-agent-mention-icon {
+  color: var(--jarvis-agent-brand);
+}
+
+.jarvis-agent-mention-item.context-file .jarvis-agent-mention-text {
+  flex-direction: row;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.jarvis-agent-mention-item.context-file .jarvis-agent-mention-name-context {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+/* Context folder filter items in @-mention dropdown */
+.jarvis-agent-mention-item.context-folder .jarvis-agent-mention-icon {
+  color: var(--jarvis-agent-brand);
+}
+
+.jarvis-agent-mention-name-folder {
+  color: var(--jarvis-agent-brand);
+  font-weight: 600;
+}
+
+.jarvis-agent-mention-name-context {
+  color: var(--text-normal);
+}
+
+/* Agent folder items in @-mention dropdown */
+.jarvis-agent-mention-item.agent-folder .jarvis-agent-mention-icon {
+  color: var(--link-color);
+}
+
+.jarvis-agent-mention-name-agent-folder {
+  color: var(--link-color);
+  font-weight: 600;
+}
+
+/* Agent items in @-mention dropdown (inside @Agents/) */
+.jarvis-agent-mention-item.agent .jarvis-agent-mention-icon {
+  color: var(--link-color);
+}
+
+.jarvis-agent-mention-item.agent .jarvis-agent-mention-text {
+  flex-direction: row;
+  align-items: baseline;
+  gap: 6px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.jarvis-agent-mention-item.agent .jarvis-agent-mention-name-agent {
+  color: var(--text-normal);
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.jarvis-agent-mention-item.agent .jarvis-agent-mention-agent-desc {
+  font-size: 11px;
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}

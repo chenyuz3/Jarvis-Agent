@@ -1,0 +1,40 @@
+/* Accessibility - Focus Visible Styles */
+
+/* outline + offset + border-radius */
+.jarvis-agent-tool-header:focus-visible,
+.jarvis-agent-thinking-header:focus-visible,
+.jarvis-agent-subagent-header:focus-visible,
+.jarvis-agent-header-btn:focus-visible,
+.jarvis-agent-model-btn:focus-visible,
+.jarvis-agent-thinking-current:focus-visible {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* outline + offset only */
+.jarvis-agent-action-btn:focus-visible,
+.jarvis-agent-toggle-switch:focus-visible,
+.jarvis-agent-file-chip:focus-visible,
+.jarvis-agent-image-chip:focus-visible,
+.jarvis-agent-file-chip-remove:focus-visible,
+.jarvis-agent-image-remove:focus-visible,
+.jarvis-agent-image-modal-close:focus-visible,
+.jarvis-agent-approved-remove-btn:focus-visible,
+.jarvis-agent-save-env-btn:focus-visible,
+.jarvis-agent-restore-snippet-btn:focus-visible,
+.jarvis-agent-edit-snippet-btn:focus-visible,
+.jarvis-agent-delete-snippet-btn:focus-visible,
+.jarvis-agent-cancel-btn:focus-visible,
+.jarvis-agent-save-btn:focus-visible,
+.jarvis-agent-code-lang-label:focus-visible {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: 2px;
+}
+
+/* outline + negative offset + border-radius */
+.jarvis-agent-history-item-content:focus-visible {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: -2px;
+  border-radius: 4px;
+}

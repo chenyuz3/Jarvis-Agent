@@ -1,0 +1,10 @@
+{
+  "id": "jarvis-agent",
+  "name": "Jarvis Agent",
+  "version": "1.0.0",
+  "minAppVersion": "1.4.5",
+  "description": "Embeds Claude Code as an AI collaborator in your vault via direct CLI integration. Your vault becomes Claude's working directory, giving it full agentic capabilities: file read/write, search, bash commands, and multi-step workflows.",
+  "author": "Jason",
+  "authorUrl": "https://github.com/chenyuz3",
+  "isDesktopOnly": true
+}

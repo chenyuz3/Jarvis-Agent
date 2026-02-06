@@ -1,0 +1,5332 @@
+/* Jarvis Agent Plugin Styles */
+/* Built from src/style/ modules */
+
+
+/* ============================================
+   base/variables.css
+   ============================================ */
+/* Brand & semantic color tokens */
+.jarvis-agent-container {
+  --jarvis-agent-brand: #D97757;
+  --jarvis-agent-brand-rgb: 217, 119, 87;
+  --jarvis-agent-error: #dc3545;
+  --jarvis-agent-error-rgb: 220, 53, 69;
+  --jarvis-agent-compact: #5bc0de;
+}
+
+
+/* ============================================
+   base/container.css
+   ============================================ */
+.jarvis-agent-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+}
+
+
+/* ============================================
+   base/animations.css
+   ============================================ */
+@keyframes thinking-pulse {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes external-context-glow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 2px rgba(var(--jarvis-agent-brand-rgb), 0.4));
+  }
+
+  50% {
+    filter: drop-shadow(0 0 6px rgba(var(--jarvis-agent-brand-rgb), 0.8));
+  }
+}
+
+@keyframes mcp-glow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 2px rgba(124, 58, 237, 0.4));
+  }
+
+  50% {
+    filter: drop-shadow(0 0 8px rgba(124, 58, 237, 0.9));
+  }
+}
+
+@keyframes jarvis-agent-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* ============================================
+   components/header.css
+   ============================================ */
+/* Header - logo, title/tabs slot, and actions */
+.jarvis-agent-header {
+  display: flex;
+  align-items: center;
+  padding: 0 12px 12px 12px;
+}
+
+/* Title slot: contains logo + title (or tabs in header mode) */
+.jarvis-agent-title-slot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;  /* Allow flex item to shrink below content size */
+}
+
+/* Legacy class for backwards compatibility */
+.jarvis-agent-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.jarvis-agent-title-text {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.jarvis-agent-logo {
+  display: flex;
+  align-items: center;
+}
+
+/* Header actions (end side - always stays at end via margin-inline-start: auto) */
+.jarvis-agent-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+  margin-inline-start: auto;
+}
+
+.jarvis-agent-header-actions-slot {
+  /* No margin-inline-start: auto here; it's set by the base .jarvis-agent-header-actions */
+}
+
+.jarvis-agent-header .jarvis-agent-tab-bar-container {
+  display: flex;
+  gap: 4px;
+}
+
+.jarvis-agent-header-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--text-faint);
+  transition: color 0.15s ease;
+}
+
+.jarvis-agent-header-btn:hover {
+  color: var(--text-normal);
+}
+
+.jarvis-agent-header-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.jarvis-agent-new-tab-btn svg {
+  width: 16.8px;
+  height: 16.8px;
+}
+
+/* ============================================
+   components/tabs.css
+   ============================================ */
+.jarvis-agent-tab-bar-container {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.jarvis-agent-tab-badges {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.jarvis-agent-tab-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  border: 2px solid var(--background-modifier-border);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  color: var(--text-muted);
+  background: var(--background-primary);
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.jarvis-agent-tab-badge:hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+.jarvis-agent-tab-badge-active {
+  border-color: var(--interactive-accent);
+  color: var(--text-normal);
+}
+
+.jarvis-agent-tab-badge-streaming {
+  border-color: var(--jarvis-agent-brand, #da7756);
+}
+
+.jarvis-agent-tab-badge-attention {
+  border-color: var(--text-error);
+}
+
+.jarvis-agent-tab-badge-idle {
+  border-color: var(--background-modifier-border);
+}
+
+.jarvis-agent-tab-content-container {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.jarvis-agent-tab-content {
+  position: relative; /* For scroll-to-bottom button positioning */
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+
+/* ============================================
+   components/history.css
+   ============================================ */
+.jarvis-agent-history-container {
+  position: relative;
+}
+
+/* History dropup menu (opens upward since it's at bottom of view) */
+.jarvis-agent-history-menu {
+  display: none;
+  position: absolute;
+  bottom: 100%;
+  inset-inline-end: 0;
+  margin-bottom: 4px;
+  background: var(--background-secondary);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.25);
+  z-index: 1000;
+  max-height: 400px;
+  overflow: hidden;
+  width: 280px;
+}
+
+.jarvis-agent-history-menu.visible {
+  display: block;
+}
+
+/* Header mode: dropdown instead of dropup */
+.jarvis-agent-container--header-mode .jarvis-agent-history-menu {
+  bottom: auto;
+  top: 100%;
+  margin-bottom: 0;
+  margin-top: 4px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+.jarvis-agent-history-header {
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.jarvis-agent-history-list {
+  max-height: 350px;
+  overflow-y: auto;
+}
+
+.jarvis-agent-history-empty {
+  padding: 16px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.jarvis-agent-history-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--background-modifier-border);
+  transition: background 0.15s ease;
+}
+
+.jarvis-agent-history-item-icon {
+  display: flex;
+  align-items: center;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.jarvis-agent-history-item-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.jarvis-agent-history-item:last-child {
+  border-bottom: none;
+}
+
+.jarvis-agent-history-item:hover {
+  background: var(--background-modifier-hover);
+}
+
+.jarvis-agent-history-item.active {
+  background: var(--background-secondary);
+  border-inline-start: 2px solid var(--interactive-accent);
+  padding-inline-start: 10px;
+}
+
+.jarvis-agent-history-item.active .jarvis-agent-history-item-icon {
+  color: var(--interactive-accent);
+}
+
+.jarvis-agent-history-item.active .jarvis-agent-history-item-content {
+  cursor: default;
+}
+
+.jarvis-agent-history-item.active .jarvis-agent-history-item-date {
+  color: var(--text-faint);
+}
+
+.jarvis-agent-history-item-content {
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.jarvis-agent-history-item-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-normal);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.jarvis-agent-history-item-date {
+  font-size: 11px;
+  color: var(--text-faint);
+  margin-top: 2px;
+}
+
+.jarvis-agent-history-item-actions {
+  display: flex;
+  gap: 4px;
+  margin-inline-start: 8px;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.jarvis-agent-history-item:hover .jarvis-agent-history-item-actions {
+  opacity: 1;
+}
+
+.jarvis-agent-action-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  color: var(--text-muted);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.jarvis-agent-action-btn:hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+.jarvis-agent-action-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.jarvis-agent-delete-btn:hover {
+  color: var(--color-red);
+}
+
+.jarvis-agent-rename-input {
+  width: 100%;
+  padding: 2px 4px;
+  font-size: 13px;
+  font-weight: 500;
+  border: 1px solid var(--interactive-accent);
+  border-radius: 4px;
+  background: var(--background-primary);
+  color: var(--text-normal);
+}
+
+.jarvis-agent-rename-input:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--interactive-accent-hover);
+}
+
+/* Loading indicator for title generation */
+.jarvis-agent-action-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: spin 1s linear infinite;
+  opacity: 0.6;
+  cursor: default;
+}
+
+
+/* ============================================
+   components/messages.css
+   ============================================ */
+/* Messages wrapper (for scroll-to-bottom button positioning) */
+.jarvis-agent-messages-wrapper {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.jarvis-agent-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Focusable messages panel for vim-style navigation */
+.jarvis-agent-messages-focusable:focus {
+  outline: none;
+}
+
+/* Welcome message - claude.ai style */
+.jarvis-agent-welcome {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  min-height: 200px;
+}
+
+.jarvis-agent-welcome-greeting {
+  font-family: 'Copernicus', 'Tiempos Headline', 'Tiempos', Georgia, 'Times New Roman', serif;
+  font-size: 28px;
+  font-weight: 300;
+  color: var(--text-muted);
+  letter-spacing: -0.01em;
+}
+
+.jarvis-agent-message {
+  padding: 10px 14px;
+  border-radius: 8px;
+  max-width: 95%;
+  word-wrap: break-word;
+}
+
+.jarvis-agent-message-user {
+  position: relative;
+  background: rgba(0, 0, 0, 0.3);
+  align-self: flex-end;
+  border-end-end-radius: 4px;
+}
+
+/* Text selection in user messages - visible highlight */
+.jarvis-agent-message-user ::selection {
+  background: rgba(255, 255, 255, 0.35);
+  color: inherit;
+}
+
+.jarvis-agent-message-assistant {
+  background: transparent;
+  align-self: stretch;
+  width: 100%;
+  max-width: 100%;
+  border-end-start-radius: 4px;
+  text-align: start;
+}
+
+.jarvis-agent-message-content {
+  line-height: 1.5;
+  user-select: text;
+  -webkit-user-select: text;
+  unicode-bidi: plaintext; /* Proper BiDi text handling for mixed RTL/LTR */
+}
+
+.jarvis-agent-interrupted {
+  color: #d45d5d;
+}
+
+.jarvis-agent-interrupted-hint {
+  color: var(--text-muted);
+}
+
+.jarvis-agent-text-block {
+  position: relative;
+  margin: 0;
+}
+
+.jarvis-agent-text-copy-btn {
+  position: absolute;
+  bottom: 0;
+  inset-inline-end: 0;
+  border: none;
+  color: var(--text-faint);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s ease, color 0.15s ease;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.jarvis-agent-text-copy-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.jarvis-agent-text-block:hover .jarvis-agent-text-copy-btn {
+  opacity: 1;
+}
+
+.jarvis-agent-text-copy-btn:hover {
+  color: var(--text-normal);
+}
+
+.jarvis-agent-text-copy-btn.copied {
+  color: var(--text-accent);
+  font-size: 11px;
+  font-family: var(--font-monospace);
+}
+
+.jarvis-agent-text-block+.jarvis-agent-tool-call {
+  margin-top: 8px;
+}
+
+.jarvis-agent-tool-call+.jarvis-agent-text-block {
+  margin-top: 8px;
+}
+
+.jarvis-agent-message-content p {
+  margin: 0 0 8px 0;
+}
+
+.jarvis-agent-message-content p:last-child {
+  margin-bottom: 0;
+}
+
+.jarvis-agent-message-content ul,
+.jarvis-agent-message-content ol {
+  margin: 8px 0;
+  padding-inline-start: 20px;
+}
+
+/* Full-width tables */
+.jarvis-agent-message-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8px 0;
+}
+
+.jarvis-agent-message-content th,
+.jarvis-agent-message-content td {
+  border: 1px solid var(--background-modifier-border);
+  padding: 6px 10px;
+  text-align: start;
+}
+
+.jarvis-agent-message-content th {
+  background: var(--background-secondary);
+  font-weight: 600;
+}
+
+.jarvis-agent-message-content tr:hover {
+  background: var(--background-secondary-alt);
+}
+
+.jarvis-agent-messages::-webkit-scrollbar {
+  width: 6px;
+}
+
+.jarvis-agent-messages::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.jarvis-agent-messages::-webkit-scrollbar-thumb {
+  background: var(--background-modifier-border);
+  border-radius: 3px;
+}
+
+.jarvis-agent-messages::-webkit-scrollbar-thumb:hover {
+  background: var(--background-modifier-border-hover);
+}
+
+/* Response duration footer - styled as another line of content */
+.jarvis-agent-response-footer {
+  margin-top: 8px;
+}
+
+.jarvis-agent-baked-duration {
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 500;
+  font-style: italic;
+}
+
+/* Action buttons toolbar below user messages */
+.jarvis-agent-user-msg-actions {
+  position: absolute;
+  bottom: -20px;
+  right: 0;
+  display: flex;
+  gap: 12px;
+  opacity: 0;
+  transition: opacity 0.15s;
+  z-index: 1;
+}
+
+.jarvis-agent-message-user:hover .jarvis-agent-user-msg-actions {
+  opacity: 1;
+}
+
+.jarvis-agent-user-msg-actions span {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-faint);
+  transition: color 0.15s;
+}
+
+.jarvis-agent-user-msg-actions span svg {
+  width: 16px;
+  height: 16px;
+}
+
+.jarvis-agent-user-msg-actions span:hover {
+  color: var(--text-normal);
+}
+
+.jarvis-agent-user-msg-actions span.copied {
+  color: var(--text-accent);
+  font-size: 11px;
+  font-family: var(--font-monospace);
+}
+
+/* Compact boundary indicator */
+.jarvis-agent-compact-boundary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.jarvis-agent-compact-boundary::before,
+.jarvis-agent-compact-boundary::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--background-modifier-border);
+}
+
+.jarvis-agent-compact-boundary-label {
+  color: var(--text-muted);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+
+/* ============================================
+   components/scroll-to-bottom.css
+   ============================================ */
+/* Scroll-to-bottom button */
+.jarvis-agent-scroll-to-bottom {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: fit-content;
+  height: 24px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: var(--background-secondary) !important;
+  border: 0.5px solid var(--background-modifier-border) !important;
+  border-radius: 6px;
+  cursor: pointer;
+  color: var(--text-muted);
+  font-size: 12px;
+  box-shadow: none;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, background 0.15s ease, color 0.15s ease;
+  z-index: 10;
+}
+
+.jarvis-agent-scroll-to-bottom.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.jarvis-agent-scroll-to-bottom:hover {
+  background: var(--background-secondary-alt) !important;
+  color: var(--text-normal);
+  border-color: var(--background-modifier-border-hover) !important;
+  opacity: 1;
+}
+
+.jarvis-agent-scroll-to-bottom:focus-visible {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: 2px;
+}
+
+.jarvis-agent-scroll-to-bottom:active {
+  transform: translateX(-50%) scale(0.95);
+}
+
+
+
+/* ============================================
+   components/code.css
+   ============================================ */
+/* Code block wrapper - contains pre + button outside scroll area */
+.jarvis-agent-code-wrapper {
+  position: relative;
+  margin: 8px 0;
+}
+
+/* Code blocks in chat messages */
+.jarvis-agent-code-wrapper pre,
+.jarvis-agent-message-content pre {
+  background: rgba(0, 0, 0, 0.2);
+  padding: 8px 12px;
+  border-radius: 6px;
+  overflow-x: auto;
+  margin: 0;
+}
+
+/* Code blocks without language - wrap content */
+.jarvis-agent-code-wrapper:not(.has-language) pre {
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  overflow-x: hidden;
+}
+
+/* Unwrapped pre still needs margin */
+.jarvis-agent-message-content>pre {
+  margin: 8px 0;
+}
+
+.jarvis-agent-message-content code {
+  font-family: var(--font-monospace);
+  font-size: 13px;
+}
+
+/* Clickable language label - positioned outside scroll area */
+.jarvis-agent-code-wrapper .jarvis-agent-code-lang-label {
+  position: absolute;
+  top: 6px;
+  inset-inline-end: 6px;
+  padding: 2px 8px;
+  font-size: 12px;
+  font-family: var(--font-monospace);
+  color: var(--text-faint);
+  background: var(--background-primary);
+  border-radius: 3px;
+  cursor: pointer;
+  z-index: 2;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+.jarvis-agent-code-wrapper .jarvis-agent-code-lang-label:hover {
+  color: var(--text-normal);
+  background: var(--background-modifier-hover);
+}
+
+/* Hide default copy button when language label exists */
+.jarvis-agent-code-wrapper.has-language .copy-code-button {
+  display: none;
+}
+
+/* Copy button - positioned outside scroll area */
+.jarvis-agent-code-wrapper .copy-code-button {
+  position: absolute;
+  top: 6px;
+  inset-inline-end: 6px;
+  padding: 4px 8px;
+  font-size: 11px;
+  background: var(--background-primary);
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s ease, color 0.15s ease, background 0.15s ease;
+  border-radius: 3px;
+  z-index: 2;
+}
+
+/* If copy button uses an icon (svg) */
+.jarvis-agent-code-wrapper .copy-code-button svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Show copy button on hover */
+.jarvis-agent-code-wrapper:not(.has-language):hover .copy-code-button {
+  opacity: 1;
+}
+
+.jarvis-agent-code-wrapper .copy-code-button:hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+/* ============================================
+   components/thinking.css
+   ============================================ */
+.jarvis-agent-thinking {
+  color: var(--jarvis-agent-brand);
+  font-style: italic;
+  padding: 4px 0;
+  text-align: start;
+  animation: thinking-pulse 1.5s ease-in-out infinite;
+}
+
+.jarvis-agent-thinking.jarvis-agent-thinking--compact {
+  color: var(--jarvis-agent-compact);
+}
+
+.jarvis-agent-thinking-hint {
+  color: var(--text-muted);
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+}
+
+.jarvis-agent-thinking-block {
+  margin: 8px 0;
+}
+
+.jarvis-agent-text-block+.jarvis-agent-thinking-block {
+  margin-top: 8px;
+}
+
+.jarvis-agent-thinking-block+.jarvis-agent-text-block {
+  margin-top: 8px;
+}
+
+.jarvis-agent-thinking-block+.jarvis-agent-tool-call {
+  margin-top: 8px;
+}
+
+.jarvis-agent-tool-call+.jarvis-agent-thinking-block {
+  margin-top: 8px;
+}
+
+.jarvis-agent-thinking-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.jarvis-agent-thinking-label {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--jarvis-agent-brand);
+}
+
+/* Thinking block content - tree-branch style */
+.jarvis-agent-thinking-content {
+  padding: 4px 0;
+  padding-inline-start: 24px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-muted);
+  max-height: 400px;
+  overflow-y: auto;
+  border-inline-start: 2px solid var(--background-modifier-border);
+  margin-inline-start: 7px;
+}
+
+.jarvis-agent-thinking-content p {
+  margin: 0 0 8px 0;
+}
+
+.jarvis-agent-thinking-content p:last-child {
+  margin-bottom: 0;
+}
+
+.jarvis-agent-thinking-content .jarvis-agent-code-wrapper {
+  margin: 8px 0;
+}
+
+.jarvis-agent-thinking-content .jarvis-agent-code-wrapper pre {
+  padding: 8px 10px;
+  border-radius: 4px;
+}
+
+.jarvis-agent-thinking-content code {
+  font-family: var(--font-monospace);
+  font-size: 12px;
+}
+
+
+/* ============================================
+   components/toolcalls.css
+   ============================================ */
+.jarvis-agent-tool-call {
+  margin: 8px 0;
+}
+
+.jarvis-agent-tool-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.jarvis-agent-tool-icon {
+  display: flex;
+  align-items: center;
+  color: var(--text-accent);
+  flex-shrink: 0;
+}
+
+.jarvis-agent-tool-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.jarvis-agent-tool-label {
+  font-family: var(--font-monospace);
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-normal);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.jarvis-agent-tool-current {
+  flex: 1;
+  font-family: var(--font-monospace);
+  font-size: 13px;
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.jarvis-agent-tool-status {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.jarvis-agent-tool-status svg {
+  width: 14px;
+  height: 14px;
+}
+
+.jarvis-agent-tool-status.status-running {
+  color: var(--text-accent);
+}
+
+.jarvis-agent-tool-status.status-completed {
+  color: var(--color-green);
+}
+
+.jarvis-agent-tool-status.status-error {
+  color: var(--color-red);
+}
+
+.jarvis-agent-tool-status.status-blocked {
+  color: var(--color-orange);
+}
+/* Tool call content - border style (like thinking block) */
+.jarvis-agent-tool-content {
+  padding: 4px 0;
+  padding-inline-start: 16px;
+  margin-inline-start: 7px;
+  border-inline-start: 2px solid var(--background-modifier-border);
+}
+
+/* Tool content variants that render inline widgets instead of bordered results */
+.jarvis-agent-tool-content-todo,
+.jarvis-agent-tool-content-ask {
+  border-inline-start: none;
+  margin-inline-start: 0;
+  padding-inline-start: 0;
+}
+
+.jarvis-agent-tool-result-row {
+  display: flex;
+  align-items: flex-start;
+}
+
+.jarvis-agent-tool-result-text {
+  font-family: var(--font-monospace);
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.4;
+  white-space: pre-wrap;
+  overflow: hidden;
+  flex: 1;
+}
+
+.jarvis-agent-tool-result-item {
+  display: block;
+  margin-bottom: 2px;
+}
+
+.jarvis-agent-tool-result-item:last-child {
+  margin-bottom: 0;
+}
+
+/* Bulleted items (WebSearch) - hanging indent for wrapped lines */
+.jarvis-agent-tool-result-bullet {
+  display: block;
+  padding-inline-start: 0.8em;
+  text-indent: -0.8em;
+  margin-bottom: 2px;
+}
+
+.jarvis-agent-tool-result-bullet:last-child {
+  margin-bottom: 0;
+}
+
+
+/* ============================================
+   components/status-panel.css
+   ============================================ */
+/* Status Panel - persistent bottom panel for async subagents and todos */
+
+.jarvis-agent-status-panel-container {
+  flex-shrink: 0;
+  padding: 0 14px;
+}
+
+.jarvis-agent-status-panel {
+  padding-top: 12px;
+}
+
+/* Async Subagent Section */
+
+.jarvis-agent-status-panel-subagents {
+  margin-bottom: 4px;
+}
+
+.jarvis-agent-status-panel-done-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 0;
+}
+
+.jarvis-agent-status-panel-combined-row {
+  justify-content: flex-start;
+}
+
+.jarvis-agent-status-panel-combined-row .jarvis-agent-status-panel-done-text {
+  flex: 1;
+}
+
+.jarvis-agent-status-panel-icon.jarvis-agent-status-panel-done-icon {
+  color: var(--color-green);
+}
+
+.jarvis-agent-status-panel-icon.jarvis-agent-status-panel-bot-icon {
+  color: var(--interactive-accent);
+}
+
+.jarvis-agent-status-panel-done-text {
+  font-family: var(--font-monospace);
+  font-size: 13px;
+  color: var(--text-normal);
+}
+
+.jarvis-agent-status-panel-running-row {
+  display: flex;
+  justify-content: flex-end;
+  padding: 2px 0;
+}
+
+.jarvis-agent-status-panel-running-text {
+  font-family: var(--font-monospace);
+  font-size: 13px;
+  color: var(--color-cyan);
+}
+
+/* Todo Section */
+
+.jarvis-agent-status-panel-todos {
+  margin-top: 4px;
+}
+
+.jarvis-agent-status-panel-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background 0.15s ease;
+  overflow: hidden;
+}
+
+.jarvis-agent-status-panel-header:hover {
+  background: var(--background-modifier-hover);
+}
+
+.jarvis-agent-status-panel-header:focus-visible {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: 2px;
+}
+
+.jarvis-agent-status-panel-icon {
+  display: flex;
+  align-items: center;
+  color: var(--text-accent);
+  flex-shrink: 0;
+}
+
+.jarvis-agent-status-panel-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.jarvis-agent-status-panel-label {
+  font-family: var(--font-monospace);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-normal);
+}
+
+.jarvis-agent-status-panel-current {
+  flex: 1;
+  font-family: var(--font-monospace);
+  font-size: 13px;
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.jarvis-agent-status-panel-status {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.jarvis-agent-status-panel-status svg {
+  width: 14px;
+  height: 14px;
+}
+
+.jarvis-agent-status-panel-status.status-completed {
+  color: var(--color-green);
+}
+
+.jarvis-agent-status-panel-content {
+  padding: 2px 0;
+}
+
+/* Individual todo item - shared by status panel and inline tool via .jarvis-agent-todo-list-container */
+.jarvis-agent-todo-list-container .jarvis-agent-todo-item {
+  display: flex;
+  align-items: flex-start;
+  padding: 1px 0;
+}
+
+.jarvis-agent-todo-list-container .jarvis-agent-todo-status-icon {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.jarvis-agent-todo-list-container .jarvis-agent-todo-status-icon svg {
+  width: 12px;
+  height: 12px;
+}
+
+.jarvis-agent-todo-list-container .jarvis-agent-todo-text {
+  font-family: var(--font-monospace);
+  font-size: 12px;
+  line-height: 1.4;
+  flex: 1;
+  padding-left: 12px;
+}
+
+.jarvis-agent-todo-list-container .jarvis-agent-todo-pending .jarvis-agent-todo-status-icon {
+  color: var(--text-normal);
+}
+
+.jarvis-agent-todo-list-container .jarvis-agent-todo-pending .jarvis-agent-todo-status-icon svg {
+  transform: scale(2);
+}
+
+.jarvis-agent-todo-list-container .jarvis-agent-todo-pending .jarvis-agent-todo-text {
+  color: var(--text-normal);
+}
+
+.jarvis-agent-todo-list-container .jarvis-agent-todo-in_progress .jarvis-agent-todo-status-icon {
+  color: var(--interactive-accent);
+}
+
+.jarvis-agent-todo-list-container .jarvis-agent-todo-in_progress .jarvis-agent-todo-status-icon svg {
+  transform: scale(2);
+}
+
+.jarvis-agent-todo-list-container .jarvis-agent-todo-in_progress .jarvis-agent-todo-text {
+  color: var(--text-normal);
+}
+
+.jarvis-agent-todo-list-container .jarvis-agent-todo-completed .jarvis-agent-todo-status-icon {
+  color: var(--color-green);
+}
+
+.jarvis-agent-todo-list-container .jarvis-agent-todo-completed .jarvis-agent-todo-text {
+  color: var(--text-muted);
+}
+
+/* Bash Output Section */
+
+.jarvis-agent-status-panel-bash {
+  margin-bottom: 4px;
+}
+
+.jarvis-agent-status-panel-bash-header {
+  padding: 4px 0;
+}
+
+.jarvis-agent-status-panel-bash-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.jarvis-agent-status-panel-bash-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  color: var(--text-muted);
+}
+
+.jarvis-agent-status-panel-bash-action:hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+.jarvis-agent-status-panel-bash-content {
+  padding-top: 2px;
+  max-height: 320px;
+  max-height: min(40vh, 320px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.jarvis-agent-status-panel-bash-entry {
+  margin: 4px 0;
+}
+
+.jarvis-agent-status-panel-bash-entry .jarvis-agent-tool-icon svg {
+  width: 14px;
+  height: 14px;
+  position: relative;
+  top: -1px;
+}
+
+.jarvis-agent-status-panel-bash-entry .jarvis-agent-tool-call {
+  margin: 0;
+}
+
+/* Keep bash output blocks from growing without bound */
+.jarvis-agent-status-panel-bash-entry .jarvis-agent-tool-result-text {
+  max-height: 200px;
+  overflow-y: auto;
+  word-break: break-word;
+}
+
+
+/* ============================================
+   components/subagent.css
+   ============================================ */
+.jarvis-agent-subagent-list {
+  margin: 8px 0;
+}
+
+.jarvis-agent-text-block+.jarvis-agent-subagent-list {
+  margin-top: 8px;
+}
+
+.jarvis-agent-subagent-list+.jarvis-agent-text-block {
+  margin-top: 8px;
+}
+
+.jarvis-agent-tool-call+.jarvis-agent-subagent-list {
+  margin-top: 8px;
+}
+
+.jarvis-agent-subagent-list+.jarvis-agent-tool-call {
+  margin-top: 8px;
+}
+
+.jarvis-agent-subagent-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.jarvis-agent-subagent-icon {
+  display: flex;
+  align-items: center;
+  color: var(--interactive-accent);
+  flex-shrink: 0;
+}
+
+.jarvis-agent-subagent-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.jarvis-agent-subagent-label {
+  flex: 1;
+  font-family: var(--font-monospace);
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-normal);
+}
+
+.jarvis-agent-subagent-count {
+  font-size: 11px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.jarvis-agent-subagent-status {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.jarvis-agent-subagent-status svg {
+  width: 14px;
+  height: 14px;
+}
+
+.jarvis-agent-subagent-status.status-running {
+  color: var(--text-accent);
+}
+
+.jarvis-agent-subagent-status.status-completed {
+  color: var(--color-green);
+}
+
+.jarvis-agent-subagent-status.status-error {
+  color: var(--color-red);
+}
+
+/* Subagent content - border style (like thinking block) */
+.jarvis-agent-subagent-content {
+  padding: 4px 0;
+  padding-inline-start: 16px;
+  margin-inline-start: 7px;
+  border-inline-start: 2px solid var(--background-modifier-border);
+}
+
+.jarvis-agent-subagent-bullet {
+  color: var(--text-faint);
+  flex-shrink: 0;
+  font-size: 12px;
+  line-height: 1.4;
+  margin-inline-end: 4px;
+}
+
+.jarvis-agent-subagent-tool-item {
+  display: flex;
+  flex-direction: column;
+  padding: 2px 0;
+}
+
+.jarvis-agent-subagent-tool-row {
+  display: flex;
+  align-items: flex-start;
+}
+
+.jarvis-agent-subagent-tool-text {
+  font-family: var(--font-monospace);
+  font-size: 12px;
+  line-height: 1.4;
+  flex: 1;
+  color: var(--text-muted);
+}
+
+.jarvis-agent-subagent-tool-result {
+  display: flex;
+  align-items: baseline;
+  padding: 2px 0 0;
+  padding-inline-start: 8px;
+}
+
+.jarvis-agent-subagent-result-text {
+  font-family: var(--font-monospace);
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.4;
+  flex: 1;
+  white-space: pre-wrap;
+  overflow: hidden;
+  max-height: 2.8em;
+}
+
+.jarvis-agent-subagent-done {
+  display: flex;
+  align-items: flex-start;
+  padding: 2px 0;
+}
+
+.jarvis-agent-subagent-done-text {
+  font-family: var(--font-monospace);
+  font-size: 12px;
+  color: var(--text-faint);
+  font-weight: 500;
+}
+
+.jarvis-agent-subagent-status-text {
+  font-size: 11px;
+  font-family: var(--font-monospace);
+  color: var(--text-muted);
+  margin-inline-start: auto;
+  padding-inline-start: 8px;
+}
+
+.jarvis-agent-subagent-list.async .jarvis-agent-subagent-icon {
+  color: var(--interactive-accent);
+}
+
+.jarvis-agent-subagent-list.async.pending .jarvis-agent-subagent-status-text {
+  color: var(--text-muted);
+}
+
+.jarvis-agent-subagent-list.async.running .jarvis-agent-subagent-status-text {
+  color: var(--text-accent);
+}
+
+.jarvis-agent-subagent-list.async.awaiting .jarvis-agent-subagent-status-text {
+  color: var(--color-yellow);
+}
+
+.jarvis-agent-subagent-list.async.completed .jarvis-agent-subagent-status-text {
+  color: var(--color-green);
+}
+
+.jarvis-agent-subagent-list.async.error .jarvis-agent-subagent-status-text {
+  color: var(--color-red);
+}
+
+.jarvis-agent-subagent-list.async.orphaned .jarvis-agent-subagent-status-text {
+  color: var(--color-orange);
+}
+
+
+/* ============================================
+   components/input.css
+   ============================================ */
+/* Input area */
+.jarvis-agent-input-container {
+  position: relative;
+  padding: 12px 0 0 0;
+}
+
+/* Input wrapper (border container) - flex column so textarea expands when no chips */
+/* Height calculation: context row (36px) + textarea min (60px) + toolbar (38px) + border (2px) = 136px */
+.jarvis-agent-input-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 140px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+  background: var(--background-primary);
+}
+
+/* Context row (file chip start, selection indicator end) - inside input wrapper at top */
+/* Collapsed by default; expanded via .has-content class; textarea fills remaining space */
+.jarvis-agent-context-row {
+  display: none;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-shrink: 0;
+  padding: 6px 10px 0 10px;
+  gap: 8px;
+}
+
+/* Show context row when it has visible content */
+.jarvis-agent-context-row.has-content {
+  display: flex;
+}
+
+/* Nav row (tab badges start, header icons end) - above input wrapper */
+.jarvis-agent-input-nav-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0 8px 0;
+  min-height: 0;
+}
+
+/* Header mode: hide nav row above input (content moved to header) */
+.jarvis-agent-container--header-mode .jarvis-agent-input-nav-row {
+  display: none;
+}
+
+/* Selection indicator (shown when text is selected in editor) */
+/* Match file chip height (24px): chip has 16px remove button + 6px padding + 2px border */
+/* Indicator: 12px text + 10px padding (5+5) + 2px border = 24px */
+.jarvis-agent-selection-indicator {
+  color: #7abaff;
+  font-size: 12px;
+  line-height: 1;
+  opacity: 0.9;
+  pointer-events: none;
+  white-space: nowrap;
+  padding: 5px 6px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  margin-inline-start: auto;
+  flex-shrink: 0;
+}
+
+.jarvis-agent-input {
+  width: 100%;
+  flex: 1 1 0;
+  min-height: 60px;
+  /* max-height dynamically set by JS: max(150px, 55% of view height) */
+  resize: none;
+  padding: 8px 10px 10px 10px;
+  border: none !important;
+  border-radius: 6px;
+  background: transparent !important;
+  color: var(--text-normal);
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.4;
+  box-shadow: none !important;
+  overflow-y: auto;
+  unicode-bidi: plaintext; /* Proper BiDi text handling for mixed RTL/LTR */
+}
+
+.jarvis-agent-input:hover,
+.jarvis-agent-input:focus {
+  outline: none !important;
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.jarvis-agent-input::placeholder {
+  color: var(--text-muted);
+}
+
+/* Input toolbar */
+.jarvis-agent-input-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-shrink: 0;
+  padding: 4px 6px 6px 6px;
+}
+
+/* File indicator (attached files) */
+.jarvis-agent-file-indicator {
+  display: none;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.jarvis-agent-file-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 6px 3px 8px;
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 12px;
+  font-size: 12px;
+  line-height: 1;
+  max-width: 200px;
+  cursor: pointer;
+}
+
+.jarvis-agent-file-chip-icon {
+  display: flex;
+  align-items: center;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.jarvis-agent-file-chip-icon svg {
+  width: 12px;
+  height: 12px;
+}
+
+.jarvis-agent-file-chip-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-normal);
+}
+
+.jarvis-agent-file-chip-remove {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  cursor: pointer;
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.jarvis-agent-file-chip-remove:hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+.jarvis-agent-file-chip:hover {
+  background: var(--background-modifier-hover);
+}
+
+/* Message Queue Indicator (shown below flavor text in thinking indicator) */
+.jarvis-agent-queue-indicator {
+  display: none;
+  font-size: 12px;
+  color: var(--text-muted);
+  font-style: normal;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Light blue border when instruction mode is active */
+.jarvis-agent-input-instruction-mode {
+  border-color: #60a5fa !important;
+  box-shadow: 0 0 0 1px #60a5fa;
+}
+
+/* Pink border when bash mode is active */
+.jarvis-agent-input-bang-bash-mode {
+  border-color: #f472b6 !important;
+  box-shadow: 0 0 0 1px #f472b6;
+}
+
+/* Monospace input while in bash mode */
+.jarvis-agent-input-wrapper.jarvis-agent-input-bang-bash-mode .jarvis-agent-input {
+  font-family: var(--font-monospace);
+}
+
+
+/* ============================================
+   components/context-footer.css
+   ============================================ */
+/* Context usage meter (inline in toolbar) */
+
+.jarvis-agent-context-meter {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-inline-start: 8px;
+  cursor: default;
+}
+
+/* Custom tooltip */
+.jarvis-agent-context-meter::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-bottom: 6px;
+  padding: 4px 8px;
+  font-size: 11px;
+  color: var(--text-normal);
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 4px;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.15s ease, visibility 0.15s ease;
+  pointer-events: none;
+  z-index: 100;
+}
+
+.jarvis-agent-context-meter:hover::after {
+  opacity: 1;
+  visibility: visible;
+}
+
+.jarvis-agent-context-meter-gauge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+}
+
+.jarvis-agent-context-meter-gauge svg {
+  width: 16px;
+  height: 16px;
+}
+
+.jarvis-agent-meter-bg {
+  stroke: var(--background-modifier-border);
+}
+
+.jarvis-agent-meter-fill {
+  stroke: var(--jarvis-agent-brand);
+  transition: stroke-dashoffset 0.3s ease, stroke 0.3s ease;
+}
+
+.jarvis-agent-context-meter-percent {
+  font-size: 11px;
+  color: var(--jarvis-agent-brand);
+  min-width: 24px;
+  text-align: end;
+  transition: color 0.3s ease;
+}
+
+/* Warning state (> 80%) - pale red */
+.jarvis-agent-context-meter.warning .jarvis-agent-meter-fill {
+  stroke: #E57373;
+}
+
+.jarvis-agent-context-meter.warning .jarvis-agent-context-meter-percent {
+  color: #E57373;
+}
+
+
+/* ============================================
+   toolbar/model-selector.css
+   ============================================ */
+/* Model selector */
+.jarvis-agent-model-selector {
+  position: relative;
+}
+
+.jarvis-agent-model-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  color: var(--text-muted);
+  font-size: 12px;
+  transition: color 0.2s ease;
+}
+
+.jarvis-agent-model-btn.ready {
+  color: var(--jarvis-agent-brand);
+}
+
+.jarvis-agent-model-label {
+  font-weight: 500;
+}
+
+.jarvis-agent-model-chevron {
+  display: flex;
+  align-items: center;
+}
+
+.jarvis-agent-model-chevron svg {
+  width: 12px;
+  height: 12px;
+}
+
+.jarvis-agent-model-dropdown {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  margin-bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 4px;
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+  width: max-content;
+  padding: 4px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.15s ease, visibility 0.15s ease;
+}
+
+.jarvis-agent-model-selector:hover .jarvis-agent-model-dropdown {
+  opacity: 1;
+  visibility: visible;
+}
+
+.jarvis-agent-model-option {
+  padding: 4px 8px;
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--text-muted);
+  border-radius: 3px;
+  transition: background 0.1s ease, color 0.1s ease;
+  white-space: nowrap;
+}
+
+.jarvis-agent-model-option:hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+.jarvis-agent-model-option.selected {
+  background: rgba(var(--jarvis-agent-brand-rgb), 0.15);
+  color: var(--jarvis-agent-brand);
+  font-weight: 500;
+}
+
+
+/* ============================================
+   toolbar/thinking-selector.css
+   ============================================ */
+/* Thinking budget selector */
+.jarvis-agent-thinking-selector {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 12px;
+}
+
+.jarvis-agent-thinking-label-text {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.jarvis-agent-thinking-gears {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border-radius: 4px;
+}
+
+/* Current selection (visible when collapsed) */
+.jarvis-agent-thinking-current {
+  padding: 3px 8px;
+  font-size: 11px;
+  color: var(--jarvis-agent-brand);
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: 3px;
+  white-space: nowrap;
+  background: transparent;
+}
+
+/* Options container - expands vertically upward */
+.jarvis-agent-thinking-options {
+  position: absolute;
+  left: 0;
+  bottom: 100%;
+  margin-bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 4px;
+  padding: 4px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.15s ease, visibility 0.15s ease;
+}
+
+/* Expand on hover */
+.jarvis-agent-thinking-gears:hover .jarvis-agent-thinking-options {
+  opacity: 1;
+  visibility: visible;
+}
+
+.jarvis-agent-thinking-gear {
+  padding: 3px 8px;
+  font-size: 11px;
+  color: var(--text-muted);
+  cursor: pointer;
+  border-radius: 3px;
+  transition: background 0.1s ease, color 0.1s ease;
+  white-space: nowrap;
+}
+
+.jarvis-agent-thinking-gear:hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+.jarvis-agent-thinking-gear.selected {
+  background: rgba(var(--jarvis-agent-brand-rgb), 0.15);
+  color: var(--jarvis-agent-brand);
+  font-weight: 500;
+}
+
+
+/* ============================================
+   toolbar/permission-toggle.css
+   ============================================ */
+/* Permission Mode Toggle */
+.jarvis-agent-permission-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  padding-left: 12px;
+  padding-right: 8px;
+}
+
+.jarvis-agent-permission-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  min-width: 28px;
+}
+
+.jarvis-agent-permission-label.plan-active {
+  color: rgb(92, 148, 140);
+  font-weight: 600;
+}
+
+.jarvis-agent-toggle-switch {
+  width: 32px;
+  height: 18px;
+  border-radius: 9px;
+  background: var(--background-modifier-border);
+  cursor: pointer;
+  position: relative;
+  transition: background 0.2s ease;
+  flex-shrink: 0;
+}
+
+.jarvis-agent-toggle-switch::after {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  top: 2px;
+  left: 2px;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.jarvis-agent-toggle-switch:hover {
+  background: var(--background-modifier-hover);
+}
+
+.jarvis-agent-toggle-switch.active {
+  background: rgba(var(--jarvis-agent-brand-rgb), 0.3);
+}
+
+.jarvis-agent-toggle-switch.active::after {
+  transform: translateX(14px);
+  background: var(--jarvis-agent-brand);
+}
+
+
+/* ============================================
+   toolbar/external-context.css
+   ============================================ */
+/* External Context Selector */
+.jarvis-agent-external-context-selector {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-left: 8px;
+}
+
+.jarvis-agent-external-context-icon-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.jarvis-agent-external-context-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  color: var(--text-faint);
+  transition: color 0.15s ease;
+}
+
+.jarvis-agent-external-context-icon-wrapper:hover .jarvis-agent-external-context-icon {
+  color: var(--text-normal);
+}
+
+.jarvis-agent-external-context-icon.active {
+  color: var(--jarvis-agent-brand);
+  animation: external-context-glow 2s ease-in-out infinite;
+}
+
+.jarvis-agent-external-context-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.jarvis-agent-external-context-badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--jarvis-agent-brand);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  pointer-events: none;
+}
+
+.jarvis-agent-external-context-badge.visible {
+  opacity: 1;
+}
+
+.jarvis-agent-external-context-dropdown {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 100%;
+  margin-bottom: 4px;
+  min-width: 260px;
+  max-width: 320px;
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.15s ease, visibility 0.15s ease;
+  z-index: 100;
+}
+
+.jarvis-agent-external-context-selector:hover .jarvis-agent-external-context-dropdown {
+  opacity: 1;
+  visibility: visible;
+}
+
+.jarvis-agent-external-context-header {
+  padding: 10px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.jarvis-agent-external-context-list {
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.jarvis-agent-external-context-empty {
+  padding: 16px 12px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-style: italic;
+}
+
+.jarvis-agent-external-context-item {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  gap: 8px;
+  border-bottom: 1px solid var(--background-modifier-border-focus);
+}
+
+.jarvis-agent-external-context-item:last-child {
+  border-bottom: none;
+}
+
+.jarvis-agent-external-context-text {
+  flex: 1;
+  font-size: 12px;
+  font-family: var(--font-monospace);
+  color: var(--text-normal);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.jarvis-agent-external-context-lock {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  color: var(--text-muted);
+  opacity: 0.4;
+  transition: all 0.15s ease;
+}
+
+.jarvis-agent-external-context-lock:hover {
+  background: var(--background-modifier-hover);
+  opacity: 0.8;
+}
+
+.jarvis-agent-external-context-lock.locked {
+  color: var(--jarvis-agent-brand);
+  opacity: 0.9;
+}
+
+.jarvis-agent-external-context-lock.locked:hover {
+  opacity: 1;
+}
+
+.jarvis-agent-external-context-lock svg {
+  width: 12px;
+  height: 12px;
+}
+
+.jarvis-agent-external-context-remove {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  color: var(--text-muted);
+  opacity: 0.6;
+  transition: all 0.15s ease;
+}
+
+.jarvis-agent-external-context-remove:hover {
+  background: rgba(var(--jarvis-agent-error-rgb), 0.15);
+  color: var(--jarvis-agent-error);
+  opacity: 1;
+}
+
+.jarvis-agent-external-context-remove svg {
+  width: 14px;
+  height: 14px;
+}
+
+
+/* ============================================
+   toolbar/mcp-selector.css
+   ============================================ */
+/* MCP Server Selector */
+.jarvis-agent-mcp-selector {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-left: 8px;
+}
+
+.jarvis-agent-mcp-selector-icon-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.jarvis-agent-mcp-selector-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  color: var(--text-faint);
+  transition: color 0.15s ease;
+}
+
+.jarvis-agent-mcp-selector-icon-wrapper:hover .jarvis-agent-mcp-selector-icon {
+  color: var(--text-normal);
+}
+
+.jarvis-agent-mcp-selector-icon.active {
+  color: var(--jarvis-agent-brand);
+  animation: mcp-glow 2s ease-in-out infinite;
+}
+
+.jarvis-agent-mcp-selector-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.jarvis-agent-mcp-selector-badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--jarvis-agent-brand);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  pointer-events: none;
+}
+
+.jarvis-agent-mcp-selector-badge.visible {
+  opacity: 1;
+}
+
+.jarvis-agent-mcp-selector-dropdown {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 100%;
+  margin-bottom: 4px;
+  min-width: 200px;
+  max-width: 280px;
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.15s ease, visibility 0.15s ease;
+  z-index: 100;
+}
+
+/* Bridge the gap between icon and dropdown to prevent hover breaks */
+.jarvis-agent-mcp-selector-dropdown::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -8px;
+  height: 8px;
+}
+
+.jarvis-agent-mcp-selector-dropdown.visible,
+.jarvis-agent-mcp-selector:hover .jarvis-agent-mcp-selector-dropdown {
+  opacity: 1;
+  visibility: visible;
+}
+
+.jarvis-agent-mcp-selector-header {
+  padding: 10px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.jarvis-agent-mcp-selector-list {
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.jarvis-agent-mcp-selector-empty {
+  padding: 16px 12px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-style: italic;
+}
+
+.jarvis-agent-mcp-selector-item {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  gap: 8px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.jarvis-agent-mcp-selector-item:hover {
+  background: var(--background-modifier-hover);
+}
+
+.jarvis-agent-mcp-selector-item.enabled {
+  background: rgba(var(--jarvis-agent-brand-rgb), 0.1);
+}
+
+.jarvis-agent-mcp-selector-check {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 3px;
+  color: var(--jarvis-agent-brand);
+}
+
+.jarvis-agent-mcp-selector-item.enabled .jarvis-agent-mcp-selector-check {
+  background: rgba(var(--jarvis-agent-brand-rgb), 0.2);
+  border-color: var(--jarvis-agent-brand);
+}
+
+.jarvis-agent-mcp-selector-check svg {
+  width: 12px;
+  height: 12px;
+}
+
+.jarvis-agent-mcp-selector-item-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex: 1;
+  overflow: hidden;
+}
+
+.jarvis-agent-mcp-selector-item-name {
+  font-size: 12px;
+  color: var(--text-normal);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.jarvis-agent-mcp-selector-cs-badge {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 4px;
+  border-radius: 3px;
+  background: rgba(var(--jarvis-agent-brand-rgb), 0.2);
+  color: var(--jarvis-agent-brand);
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+
+/* ============================================
+   features/file-context.css
+   ============================================ */
+/* @ Mention dropdown */
+.jarvis-agent-mention-dropdown {
+  display: none;
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  right: 0;
+  margin-bottom: 4px;
+  background: var(--background-secondary);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+  max-height: 250px;
+  overflow-y: auto;
+}
+
+.jarvis-agent-mention-dropdown.visible {
+  display: block;
+}
+
+/* Fixed positioning for inline editor */
+.jarvis-agent-mention-dropdown-fixed {
+  position: fixed;
+  z-index: 10001;
+}
+
+.jarvis-agent-mention-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: background 0.1s ease;
+}
+
+.jarvis-agent-mention-item:hover,
+.jarvis-agent-mention-item.selected {
+  background: var(--background-modifier-hover);
+}
+
+.jarvis-agent-mention-icon {
+  display: flex;
+  align-items: center;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.jarvis-agent-mention-icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.jarvis-agent-mention-path {
+  font-size: 13px;
+  color: var(--text-normal);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.jarvis-agent-mention-empty {
+  padding: 12px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+/* Scrollbar for mention dropdown */
+.jarvis-agent-mention-dropdown::-webkit-scrollbar {
+  width: 6px;
+}
+
+.jarvis-agent-mention-dropdown::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.jarvis-agent-mention-dropdown::-webkit-scrollbar-thumb {
+  background: var(--background-modifier-border);
+  border-radius: 3px;
+}
+
+/* MCP items in @-mention dropdown */
+.jarvis-agent-mention-item.mcp-server .jarvis-agent-mention-icon {
+  color: var(--interactive-accent);
+}
+
+.jarvis-agent-mention-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.jarvis-agent-mention-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--interactive-accent);
+}
+
+.jarvis-agent-mention-desc {
+  font-size: 11px;
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Context file items in @-mention dropdown */
+.jarvis-agent-mention-item.context-file .jarvis-agent-mention-icon {
+  color: var(--jarvis-agent-brand);
+}
+
+.jarvis-agent-mention-item.context-file .jarvis-agent-mention-text {
+  flex-direction: row;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.jarvis-agent-mention-item.context-file .jarvis-agent-mention-name-context {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+/* Context folder filter items in @-mention dropdown */
+.jarvis-agent-mention-item.context-folder .jarvis-agent-mention-icon {
+  color: var(--jarvis-agent-brand);
+}
+
+.jarvis-agent-mention-name-folder {
+  color: var(--jarvis-agent-brand);
+  font-weight: 600;
+}
+
+.jarvis-agent-mention-name-context {
+  color: var(--text-normal);
+}
+
+/* Agent folder items in @-mention dropdown */
+.jarvis-agent-mention-item.agent-folder .jarvis-agent-mention-icon {
+  color: var(--link-color);
+}
+
+.jarvis-agent-mention-name-agent-folder {
+  color: var(--link-color);
+  font-weight: 600;
+}
+
+/* Agent items in @-mention dropdown (inside @Agents/) */
+.jarvis-agent-mention-item.agent .jarvis-agent-mention-icon {
+  color: var(--link-color);
+}
+
+.jarvis-agent-mention-item.agent .jarvis-agent-mention-text {
+  flex-direction: row;
+  align-items: baseline;
+  gap: 6px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.jarvis-agent-mention-item.agent .jarvis-agent-mention-name-agent {
+  color: var(--text-normal);
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.jarvis-agent-mention-item.agent .jarvis-agent-mention-agent-desc {
+  font-size: 11px;
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+
+/* ============================================
+   features/file-link.css
+   ============================================ */
+/* Clickable file links that open files in Obsidian */
+.jarvis-agent-file-link {
+  color: var(--text-accent);
+  text-decoration: none;
+  cursor: pointer;
+  border-radius: 3px;
+  transition: color 0.15s ease;
+}
+
+.jarvis-agent-file-link:hover {
+  color: var(--text-accent-hover);
+  text-decoration: underline;
+}
+
+/* File link inside inline code */
+code .jarvis-agent-file-link {
+  color: var(--text-accent);
+}
+
+code .jarvis-agent-file-link:hover {
+  color: var(--text-accent-hover);
+}
+
+
+/* ============================================
+   features/image-context.css
+   ============================================ */
+/* Image Context - Preview & Attachments */
+
+/* Image preview container (in input area) */
+.jarvis-agent-image-preview {
+  display: none;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 0;
+  margin-bottom: 4px;
+}
+
+/* Individual image preview chip */
+.jarvis-agent-image-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 8px;
+  max-width: 200px;
+}
+
+.jarvis-agent-image-chip:hover {
+  border-color: var(--interactive-accent);
+}
+
+/* Image thumbnail */
+.jarvis-agent-image-thumb {
+  width: 40px;
+  height: 40px;
+  border-radius: 4px;
+  overflow: hidden;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.jarvis-agent-image-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Image info */
+.jarvis-agent-image-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.jarvis-agent-image-name {
+  font-size: 12px;
+  color: var(--text-normal);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.jarvis-agent-image-size {
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+/* Remove button */
+.jarvis-agent-image-remove {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.15s ease;
+  flex-shrink: 0;
+  font-size: 0; /* Hide text character */
+}
+
+.jarvis-agent-image-remove::before,
+.jarvis-agent-image-remove::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 2px;
+  background: var(--text-muted);
+  border-radius: 1px;
+  transition: background 0.15s ease;
+}
+
+.jarvis-agent-image-remove::before {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.jarvis-agent-image-remove::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.jarvis-agent-image-remove:hover {
+  background: var(--background-modifier-error);
+}
+
+.jarvis-agent-image-remove:hover::before,
+.jarvis-agent-image-remove:hover::after {
+  background: var(--text-on-accent);
+}
+
+/* Drop overlay - inside input wrapper */
+.jarvis-agent-drop-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(var(--jarvis-agent-brand-rgb), 0.08);
+  border: 2px dashed var(--jarvis-agent-brand);
+  border-radius: 6px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  pointer-events: none;
+}
+
+.jarvis-agent-drop-overlay.visible {
+  display: flex;
+}
+
+.jarvis-agent-drop-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: var(--jarvis-agent-brand);
+}
+
+.jarvis-agent-drop-content svg {
+  opacity: 0.7;
+}
+
+.jarvis-agent-drop-content span {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* Images in Messages (displayed above user bubble) */
+
+/* Images container - right-aligned above user message */
+.jarvis-agent-message-images {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: flex-end;
+  margin-bottom: 6px;
+  padding-right: 4px;
+}
+
+/* Individual image in message - standardized size */
+.jarvis-agent-message-image {
+  width: 120px;
+  height: 120px;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+}
+
+.jarvis-agent-message-image:hover {
+  transform: scale(1.03);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.jarvis-agent-message-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+
+/* ============================================
+   features/image-embed.css
+   ============================================ */
+/* Image embed styles - displays ![[image.png]] wikilinks as actual images */
+
+.jarvis-agent-embedded-image {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0.5em 0;
+  vertical-align: middle;
+}
+
+.jarvis-agent-embedded-image img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-s);
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.jarvis-agent-embedded-image img:hover {
+  opacity: 0.9;
+}
+
+/* When image is inline with text */
+.jarvis-agent-text-block p .jarvis-agent-embedded-image {
+  margin: 0.25em 0;
+}
+
+/* Block-level image (standalone on its own line) */
+.jarvis-agent-text-block p > .jarvis-agent-embedded-image:only-child {
+  display: block;
+  margin: 0.75em 0;
+}
+
+/* Fallback when image file not found */
+.jarvis-agent-embedded-image-fallback {
+  color: var(--text-muted);
+  font-style: italic;
+  background: var(--background-modifier-hover);
+  padding: 0.1em 0.4em;
+  border-radius: var(--radius-s);
+}
+
+
+/* ============================================
+   features/image-modal.css
+   ============================================ */
+/* Full-size Image Modal */
+.jarvis-agent-image-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  cursor: pointer;
+}
+
+.jarvis-agent-image-modal {
+  position: relative;
+  max-width: 90vw;
+  max-height: 90vh;
+  cursor: default;
+}
+
+.jarvis-agent-image-modal img {
+  max-width: 90vw;
+  max-height: 90vh;
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+.jarvis-agent-image-modal-close {
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--background-secondary);
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 20px;
+  color: var(--text-muted);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.jarvis-agent-image-modal-close:hover {
+  background: var(--background-modifier-error);
+  color: var(--text-on-accent);
+}
+
+
+/* ============================================
+   features/inline-edit.css
+   ============================================ */
+/* Inline Edit (CM6 decorations) */
+
+/* Selection highlight (shared by inline edit and chat) */
+.cm-line .jarvis-agent-selection-highlight,
+.jarvis-agent-selection-highlight {
+  background: var(--text-selection) !important;
+  border-radius: 2px;
+  padding: 3px 0;
+  margin: -3px 0;
+}
+
+/* CM6 widget container - ensure transparent background */
+.cm-widgetBuffer,
+.cm-line:has(.jarvis-agent-inline-input-container) {
+  background: transparent !important;
+}
+
+/* Input container - fully transparent */
+.jarvis-agent-inline-input-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 2px 0;
+  background: transparent !important;
+}
+
+/* Input wrapper - contains input and spinner */
+.jarvis-agent-inline-input-wrap {
+  flex: 1;
+  position: relative;
+  background: transparent !important;
+  overflow: visible;
+}
+
+/* Input - fully transparent */
+.jarvis-agent-inline-input {
+  width: 100%;
+  padding: 4px 8px;
+  padding-inline-end: 30px;
+  border-width: 1px !important;
+  border-style: solid !important;
+  border-color: var(--background-modifier-border) !important;
+  border-radius: 8px !important;
+  background: transparent !important;
+  color: var(--text-normal);
+  font-family: var(--font-interface, -apple-system, BlinkMacSystemFont, sans-serif) !important;
+  font-size: var(--font-ui-small, 13px) !important;
+}
+
+.jarvis-agent-inline-input:focus,
+.jarvis-agent-inline-input:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.jarvis-agent-inline-input::placeholder {
+  color: var(--text-faint);
+}
+
+.jarvis-agent-inline-input:disabled {
+  opacity: 0.6;
+}
+
+/* Spinner - inside input box on end side */
+.jarvis-agent-inline-spinner {
+  position: absolute;
+  inset-inline-end: 8px;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  margin-top: -7px;
+  border: 2px solid var(--background-modifier-border);
+  border-top-color: var(--jarvis-agent-brand);
+  border-radius: 50%;
+  box-sizing: border-box;
+  animation: jarvis-agent-spin 0.8s linear infinite;
+}
+
+/* Agent reply - shown when agent asks clarifying question */
+.jarvis-agent-inline-agent-reply {
+  padding: 8px;
+  margin-bottom: 4px;
+  background: transparent;
+  border-width: 1px;
+  border-style: solid;
+  border-color: var(--background-modifier-border);
+  border-radius: 8px;
+  font-family: var(--font-interface, -apple-system, BlinkMacSystemFont, sans-serif);
+  font-size: var(--font-ui-small, 13px);
+  line-height: 1.4;
+  color: var(--text-muted);
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+/* Inline Diff - replaces selection in place */
+.jarvis-agent-inline-diff-replace {
+  /* Inherit all font properties from document */
+  font-size: inherit;
+  font-family: inherit;
+  line-height: inherit;
+  font-weight: inherit;
+}
+
+/* Deleted text - red strikethrough */
+.jarvis-agent-diff-del {
+  background: rgba(255, 80, 80, 0.2);
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+/* Inserted text - green background */
+.jarvis-agent-diff-ins {
+  background: rgba(80, 200, 80, 0.2);
+}
+
+/* Accept/Reject buttons inline with diff */
+.jarvis-agent-inline-diff-buttons {
+  display: inline-flex;
+  gap: 8px;
+  margin-inline-start: 6px;
+  background: none !important;
+}
+
+.jarvis-agent-inline-diff-btn {
+  padding: 4px 6px;
+  border: none !important;
+  background: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.jarvis-agent-inline-diff-btn.reject {
+  color: var(--color-red);
+}
+
+.jarvis-agent-inline-diff-btn.accept {
+  color: var(--color-green);
+}
+
+
+/* ============================================
+   features/diff.css
+   ============================================ */
+/* Write/Edit Diff Block - Subagent style */
+.jarvis-agent-write-edit-block {
+  margin: 4px 0;
+  background: transparent;
+  overflow: hidden;
+}
+
+.jarvis-agent-text-block+.jarvis-agent-write-edit-block {
+  margin-top: 8px;
+}
+
+.jarvis-agent-write-edit-block+.jarvis-agent-text-block {
+  margin-top: 8px;
+}
+
+.jarvis-agent-write-edit-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  cursor: pointer;
+  user-select: none;
+  background: transparent;
+  overflow: hidden;
+}
+
+.jarvis-agent-write-edit-icon {
+  width: 16px;
+  height: 16px;
+  color: var(--text-accent);
+  flex-shrink: 0;
+}
+
+.jarvis-agent-write-edit-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.jarvis-agent-write-edit-label {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-normal);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.jarvis-agent-write-edit-stats {
+  font-family: var(--font-monospace);
+  font-size: 11px;
+  flex-shrink: 0;
+}
+
+.jarvis-agent-write-edit-stats .added {
+  color: var(--color-green);
+}
+
+.jarvis-agent-write-edit-stats .removed {
+  color: var(--color-red);
+  margin-left: 4px;
+}
+
+.jarvis-agent-write-edit-status {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+/* Hide empty status on successful completion so stats align to right edge */
+.jarvis-agent-write-edit-block.done .jarvis-agent-write-edit-status:empty {
+  display: none;
+}
+
+.jarvis-agent-write-edit-status svg {
+  width: 16px;
+  height: 16px;
+}
+
+.jarvis-agent-write-edit-status.status-completed {
+  color: var(--color-green);
+}
+
+.jarvis-agent-write-edit-status.status-error,
+.jarvis-agent-write-edit-status.status-blocked {
+  color: var(--color-red);
+}
+
+.jarvis-agent-write-edit-content {
+  padding: 0;
+  background: transparent;
+  overflow: hidden;
+}
+
+.jarvis-agent-write-edit-diff-row {
+  display: flex;
+}
+
+.jarvis-agent-write-edit-diff {
+  flex: 1;
+  font-family: var(--font-monospace);
+  font-size: 12px;
+  line-height: 1.5;
+  background: transparent;
+  max-height: 300px;
+  overflow-y: auto;
+  overflow-x: auto;
+}
+
+.jarvis-agent-write-edit-loading,
+.jarvis-agent-write-edit-binary,
+.jarvis-agent-write-edit-error,
+.jarvis-agent-write-edit-done-text {
+  font-family: var(--font-monospace);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.jarvis-agent-write-edit-error {
+  color: var(--color-red);
+}
+
+/* Diff line styling */
+.jarvis-agent-diff-hunk {
+  margin-bottom: 4px;
+}
+
+.jarvis-agent-diff-line {
+  display: flex;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.jarvis-agent-diff-prefix {
+  flex-shrink: 0;
+  width: 16px;
+  text-align: center;
+  color: var(--text-muted);
+  user-select: none;
+}
+
+.jarvis-agent-diff-text {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Diff colors - NO strikethrough for Write/Edit blocks */
+.jarvis-agent-diff-equal {
+  color: var(--text-muted);
+}
+
+.jarvis-agent-diff-delete {
+  background: rgba(255, 80, 80, 0.25);
+  color: var(--text-normal);
+}
+
+.jarvis-agent-diff-delete .jarvis-agent-diff-prefix {
+  color: var(--color-red);
+}
+
+.jarvis-agent-diff-insert {
+  background: rgba(80, 200, 80, 0.25);
+  color: var(--text-normal);
+}
+
+.jarvis-agent-diff-insert .jarvis-agent-diff-prefix {
+  color: var(--color-green);
+}
+
+/* Hunk separator */
+.jarvis-agent-diff-separator {
+  color: var(--text-muted);
+  text-align: center;
+  padding: 4px 0;
+  font-style: italic;
+  border-top: 1px dashed var(--background-modifier-border);
+  border-bottom: 1px dashed var(--background-modifier-border);
+  margin: 8px 0;
+  font-size: 11px;
+}
+
+.jarvis-agent-diff-no-changes {
+  color: var(--text-muted);
+  font-style: italic;
+  padding: 8px;
+}
+
+
+/* ============================================
+   features/slash-commands.css
+   ============================================ */
+/* Slash Command Dropdown */
+.jarvis-agent-slash-dropdown {
+  display: none;
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  right: 0;
+  margin-bottom: 4px;
+  background: var(--background-secondary);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.jarvis-agent-slash-dropdown.visible {
+  display: block;
+}
+
+/* Fixed positioning for inline editor */
+.jarvis-agent-slash-dropdown-fixed {
+  position: fixed;
+  z-index: 10001;
+}
+
+.jarvis-agent-slash-item {
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: background 0.1s ease;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.jarvis-agent-slash-item:last-child {
+  border-bottom: none;
+}
+
+.jarvis-agent-slash-item:hover,
+.jarvis-agent-slash-item.selected {
+  background: var(--background-modifier-hover);
+}
+
+.jarvis-agent-slash-name {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-normal);
+  font-family: var(--font-monospace);
+}
+
+.jarvis-agent-slash-hint {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-left: 8px;
+}
+
+.jarvis-agent-slash-desc {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.jarvis-agent-slash-empty {
+  padding: 16px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+/* Scrollbar */
+.jarvis-agent-slash-dropdown::-webkit-scrollbar {
+  width: 6px;
+}
+
+.jarvis-agent-slash-dropdown::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.jarvis-agent-slash-dropdown::-webkit-scrollbar-thumb {
+  background: var(--background-modifier-border);
+  border-radius: 3px;
+}
+
+
+/* ============================================
+   features/resume-session.css
+   ============================================ */
+/* Resume Session Dropdown */
+.jarvis-agent-resume-dropdown {
+  display: none;
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  right: 0;
+  margin-bottom: 4px;
+  background: var(--background-secondary);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+  max-height: 400px;
+  overflow: hidden;
+}
+
+.jarvis-agent-resume-dropdown.visible {
+  display: block;
+}
+
+.jarvis-agent-resume-header {
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.jarvis-agent-resume-list {
+  max-height: 350px;
+  overflow-y: auto;
+}
+
+.jarvis-agent-resume-empty {
+  padding: 16px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.jarvis-agent-resume-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  cursor: pointer;
+  border-bottom: 1px solid var(--background-modifier-border);
+  transition: background 0.1s ease;
+}
+
+.jarvis-agent-resume-item:last-child {
+  border-bottom: none;
+}
+
+.jarvis-agent-resume-item:hover,
+.jarvis-agent-resume-item.selected {
+  background: var(--background-modifier-hover);
+}
+
+.jarvis-agent-resume-item.current {
+  background: var(--background-secondary);
+  border-inline-start: 2px solid var(--interactive-accent);
+  padding-inline-start: 10px;
+}
+
+.jarvis-agent-resume-item-icon {
+  display: flex;
+  align-items: center;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.jarvis-agent-resume-item-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.jarvis-agent-resume-item.current .jarvis-agent-resume-item-icon {
+  color: var(--interactive-accent);
+}
+
+.jarvis-agent-resume-item-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.jarvis-agent-resume-item-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-normal);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.jarvis-agent-resume-item-date {
+  font-size: 11px;
+  color: var(--text-faint);
+  margin-top: 2px;
+}
+
+/* Scrollbar */
+.jarvis-agent-resume-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.jarvis-agent-resume-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.jarvis-agent-resume-list::-webkit-scrollbar-thumb {
+  background: var(--background-modifier-border);
+  border-radius: 3px;
+}
+
+
+/* ============================================
+   features/ask-user-question.css
+   ============================================ */
+/* AskUserQuestion - inline widget rendered in chat panel */
+
+.jarvis-agent-ask-question-inline {
+  font-family: var(--font-monospace);
+  font-size: 12px;
+  outline: none;
+}
+
+.jarvis-agent-ask-inline-title {
+  font-weight: 700;
+  color: var(--text-muted);
+  padding: 6px 10px 0;
+}
+
+/* ── Tab bar ─────────────────────────────────── */
+
+.jarvis-agent-ask-tab-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-bottom: 1px solid var(--background-modifier-border);
+  line-height: 1.4;
+}
+
+.jarvis-agent-ask-tab {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 3px;
+  cursor: pointer;
+  user-select: none;
+  color: var(--text-muted);
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+.jarvis-agent-ask-tab:hover {
+  color: var(--text-normal);
+}
+
+.jarvis-agent-ask-tab.is-active {
+  background: hsla(55, 30%, 50%, 0.18);
+  color: var(--text-normal);
+}
+
+.jarvis-agent-ask-tab-label {
+  font-weight: 600;
+  max-width: 14ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.jarvis-agent-ask-tab-tick {
+  color: var(--color-green);
+  font-weight: 700;
+}
+
+.jarvis-agent-ask-tab-submit-check {
+  color: var(--color-green);
+  white-space: pre;
+}
+
+/* ── Content area ────────────────────────────── */
+
+.jarvis-agent-ask-content {
+  padding: 8px 10px;
+}
+
+.jarvis-agent-ask-question-text {
+  font-weight: 700;
+  color: var(--text-normal);
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+
+/* ── Item list ───────────────────────────────── */
+
+.jarvis-agent-ask-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 8px;
+}
+
+.jarvis-agent-ask-item {
+  display: flex;
+  align-items: flex-start;
+  padding: 3px 4px;
+  cursor: pointer;
+  line-height: 1.4;
+  color: var(--text-normal);
+  border-radius: 3px;
+}
+
+.jarvis-agent-ask-item:hover {
+  background: var(--background-modifier-hover);
+}
+
+.jarvis-agent-ask-cursor {
+  display: inline-block;
+  width: 2ch;
+  flex-shrink: 0;
+  color: var(--text-accent);
+  font-weight: 700;
+}
+
+.jarvis-agent-ask-item-num {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.jarvis-agent-ask-item-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.jarvis-agent-ask-label-row {
+  display: flex;
+  align-items: baseline;
+}
+
+.jarvis-agent-ask-item-label {
+  font-weight: 600;
+}
+
+.jarvis-agent-ask-item-desc {
+  color: var(--text-muted);
+  font-weight: 400;
+  line-height: 1.4;
+  margin-top: 1px;
+}
+
+/* Selected items: green text */
+.jarvis-agent-ask-item.is-selected .jarvis-agent-ask-item-label {
+  color: var(--color-green);
+}
+
+/* Disabled items: muted text */
+.jarvis-agent-ask-item.is-disabled .jarvis-agent-ask-item-label {
+  color: var(--text-faint);
+}
+
+/* ── Multi-select brackets ───────────────────── */
+
+.jarvis-agent-ask-check {
+  color: var(--text-faint);
+  flex-shrink: 0;
+  white-space: pre;
+}
+
+.jarvis-agent-ask-check.is-checked {
+  color: var(--color-green);
+}
+
+/* ── Single-select check mark ────────────────── */
+
+.jarvis-agent-ask-check-mark {
+  color: var(--color-green);
+  font-weight: 700;
+}
+
+/* ── Custom input ────────────────────────────── */
+
+.jarvis-agent-ask-item input.jarvis-agent-ask-custom-text,
+.jarvis-agent-ask-item input.jarvis-agent-ask-custom-text:hover,
+.jarvis-agent-ask-item input.jarvis-agent-ask-custom-text:focus {
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  font-family: var(--font-monospace);
+  font-size: inherit;
+  color: var(--text-normal);
+  outline: none;
+  padding: 0;
+  width: 0;
+  height: auto;
+  min-height: 0;
+  line-height: 1.4;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.jarvis-agent-ask-custom-text::placeholder {
+  color: var(--text-faint);
+}
+
+/* ── Submit review tab ───────────────────────── */
+
+.jarvis-agent-ask-review-title {
+  font-weight: 700;
+  color: var(--text-normal);
+  margin-bottom: 6px;
+}
+
+.jarvis-agent-ask-review {
+  font-family: var(--font-monospace);
+  margin-bottom: 16px;
+}
+
+.jarvis-agent-tool-content .jarvis-agent-ask-review {
+  font-size: 12px;
+}
+
+.jarvis-agent-ask-review:last-child {
+  margin-bottom: 0;
+}
+
+.jarvis-agent-ask-review-q,
+.jarvis-agent-ask-review-a {
+  padding: 2px 4px;
+  border-radius: 3px;
+}
+
+.jarvis-agent-ask-review-bullet {
+  color: var(--text-normal);
+}
+
+.jarvis-agent-ask-review-q-text {
+  color: var(--text-muted);
+}
+
+.jarvis-agent-ask-review-arrow {
+  color: var(--text-muted);
+  white-space: pre;
+}
+
+.jarvis-agent-ask-review-a-text {
+  color: var(--text-normal);
+}
+
+.jarvis-agent-ask-review-empty {
+  color: var(--text-faint);
+  font-style: italic;
+}
+
+.jarvis-agent-ask-review-a {
+  margin-bottom: 4px;
+}
+
+.jarvis-agent-ask-review-a:last-child {
+  margin-bottom: 0;
+}
+
+.jarvis-agent-ask-review-prompt {
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+/* ── Hints ───────────────────────────────────── */
+
+.jarvis-agent-ask-hints {
+  color: var(--text-faint);
+  padding-top: 6px;
+  border-top: 1px solid var(--background-modifier-border);
+}
+
+/* ── Approval header (inline permission request) ── */
+
+.jarvis-agent-ask-approval-info {
+  padding: 8px 10px;
+}
+
+.jarvis-agent-ask-approval-tool {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  background: var(--background-secondary);
+  border-radius: 6px;
+  margin-bottom: 8px;
+}
+
+.jarvis-agent-ask-approval-icon {
+  color: var(--jarvis-agent-brand);
+}
+
+.jarvis-agent-ask-approval-tool-name {
+  font-weight: 600;
+  color: var(--text-normal);
+}
+
+.jarvis-agent-ask-approval-reason {
+  color: var(--text-muted);
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+
+.jarvis-agent-ask-approval-blocked-path {
+  font-family: var(--font-monospace);
+  font-size: 11px;
+  color: var(--text-muted);
+  padding: 3px 6px;
+  background: var(--background-primary-alt);
+  border-radius: 4px;
+  margin-bottom: 6px;
+  word-break: break-all;
+}
+
+.jarvis-agent-ask-approval-agent {
+  color: var(--text-muted);
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+
+.jarvis-agent-ask-approval-desc {
+  padding: 8px 10px;
+  background: var(--background-primary-alt);
+  border-radius: 6px;
+  font-family: var(--font-monospace);
+  font-size: 12px;
+  color: var(--text-normal);
+  word-break: break-all;
+}
+
+
+/* ============================================
+   features/plan-mode.css
+   ============================================ */
+/* Plan Mode - inline cards for EnterPlanMode / ExitPlanMode */
+
+.jarvis-agent-plan-approval-inline {
+  font-family: var(--font-monospace);
+  font-size: 12px;
+  outline: none;
+}
+
+.jarvis-agent-plan-inline-title {
+  font-weight: 700;
+  color: var(--text-muted);
+  padding: 6px 10px 0;
+}
+
+/* ── Plan content preview ────────────────────────── */
+
+.jarvis-agent-plan-content-preview {
+  max-height: 300px;
+  overflow-y: auto;
+  margin: 6px 10px 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 4px;
+  background: var(--background-primary);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-normal);
+}
+
+.jarvis-agent-plan-content-preview::-webkit-scrollbar {
+  width: 4px;
+}
+
+.jarvis-agent-plan-content-preview::-webkit-scrollbar-thumb {
+  background: var(--background-modifier-border);
+  border-radius: 2px;
+}
+
+.jarvis-agent-plan-content-preview p {
+  margin: 0 0 6px;
+}
+
+.jarvis-agent-plan-content-preview p:last-child {
+  margin-bottom: 0;
+}
+
+.jarvis-agent-plan-content-preview h1,
+.jarvis-agent-plan-content-preview h2,
+.jarvis-agent-plan-content-preview h3,
+.jarvis-agent-plan-content-preview h4 {
+  margin: 8px 0 4px;
+  font-size: 13px;
+}
+
+.jarvis-agent-plan-content-preview ul,
+.jarvis-agent-plan-content-preview ol {
+  margin: 2px 0 6px;
+  padding-left: 18px;
+}
+
+.jarvis-agent-plan-content-preview li {
+  margin: 0;
+}
+
+.jarvis-agent-plan-content-preview code {
+  font-size: 11px;
+}
+
+.jarvis-agent-plan-content-text {
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: var(--font-monospace);
+}
+
+/* ── Permissions list ──────────────────────────── */
+
+.jarvis-agent-plan-permissions {
+  padding: 4px 10px 8px;
+}
+
+.jarvis-agent-plan-permissions-label {
+  color: var(--text-muted);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.jarvis-agent-plan-permissions-list {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--text-normal);
+  line-height: 1.5;
+}
+
+.jarvis-agent-plan-permissions-list li {
+  margin: 0;
+}
+
+/* ── Plan mode input border ──────────────────────── */
+
+.jarvis-agent-input-wrapper.jarvis-agent-input-plan-mode {
+  border-color: rgb(92, 148, 140) !important;
+  box-shadow: 0 0 0 1px rgb(92, 148, 140);
+}
+
+
+/* ============================================
+   modals/instruction.css
+   ============================================ */
+/* Instruction Mode */
+
+/* Instruction Confirm Modal */
+.jarvis-agent-instruction-modal {
+  max-width: 500px;
+}
+
+.jarvis-agent-instruction-section {
+  margin-bottom: 16px;
+}
+
+.jarvis-agent-instruction-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.jarvis-agent-instruction-original {
+  padding: 10px 12px;
+  background: var(--background-secondary);
+  border-radius: 6px;
+  font-size: 13px;
+  color: var(--text-muted);
+  font-style: italic;
+  white-space: pre-wrap;
+}
+
+.jarvis-agent-instruction-refined {
+  padding: 12px;
+  background: var(--background-primary-alt);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+  font-size: 14px;
+  color: var(--text-normal);
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.jarvis-agent-instruction-clarification {
+  padding: 12px;
+  background: var(--background-primary-alt);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+  font-size: 14px;
+  color: var(--text-normal);
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.jarvis-agent-instruction-edit-container {
+  margin-top: 6px;
+}
+
+.jarvis-agent-instruction-edit-textarea {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 14px;
+  line-height: 1.5;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+  background: var(--background-primary);
+  color: var(--text-normal);
+  resize: vertical;
+  min-height: 80px;
+}
+
+.jarvis-agent-instruction-edit-textarea:focus {
+  outline: none;
+  border-color: var(--interactive-accent);
+}
+
+.jarvis-agent-instruction-response-textarea {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 14px;
+  line-height: 1.5;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+  background: var(--background-primary);
+  color: var(--text-normal);
+  resize: vertical;
+  min-height: 60px;
+}
+
+.jarvis-agent-instruction-response-textarea:focus {
+  outline: none;
+  border-color: var(--interactive-accent);
+}
+
+.jarvis-agent-instruction-buttons {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+.jarvis-agent-instruction-btn {
+  padding: 8px 16px;
+  font-size: 13px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.jarvis-agent-instruction-reject-btn {
+  background: var(--background-modifier-border);
+  color: var(--text-normal);
+}
+
+.jarvis-agent-instruction-reject-btn:hover {
+  background: var(--background-modifier-border-hover);
+}
+
+.jarvis-agent-instruction-edit-btn {
+  background: var(--background-modifier-border);
+  color: var(--text-normal);
+}
+
+.jarvis-agent-instruction-edit-btn:hover {
+  background: var(--background-modifier-border-hover);
+}
+
+.jarvis-agent-instruction-accept-btn {
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+}
+
+.jarvis-agent-instruction-accept-btn:hover {
+  opacity: 0.9;
+}
+
+/* Instruction loading state */
+.jarvis-agent-instruction-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px;
+  color: var(--text-muted);
+}
+
+.jarvis-agent-instruction-spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--background-modifier-border);
+  border-top-color: var(--interactive-accent);
+  border-radius: 50%;
+  animation: jarvis-agent-spin 0.8s linear infinite;
+}
+
+/* Instruction modal content sections */
+.jarvis-agent-instruction-content-section {
+  margin: 8px 0;
+}
+
+.jarvis-agent-instruction-clarification-section,
+.jarvis-agent-instruction-confirmation-section {
+  margin-top: 8px;
+}
+
+
+/* ============================================
+   modals/mcp-modal.css
+   ============================================ */
+/* MCP Server Modal */
+.jarvis-agent-mcp-modal .modal-content {
+  width: 480px;
+  max-width: 90vw;
+}
+
+.jarvis-agent-mcp-type-fields {
+  margin: 12px 0;
+  padding: 12px;
+  background: var(--background-secondary);
+  border-radius: 6px;
+}
+
+.jarvis-agent-mcp-type-fields .setting-item {
+  padding: 8px 0;
+  border-top: none;
+}
+
+.jarvis-agent-mcp-type-fields .setting-item:first-child {
+  padding-top: 0;
+}
+
+.jarvis-agent-mcp-cmd-setting,
+.jarvis-agent-mcp-env-setting {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.jarvis-agent-mcp-cmd-setting .setting-item-control,
+.jarvis-agent-mcp-env-setting .setting-item-control {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.jarvis-agent-mcp-cmd-textarea,
+.jarvis-agent-mcp-env-textarea {
+  width: 100%;
+  min-height: 50px;
+  resize: vertical;
+  font-family: var(--font-monospace);
+  font-size: 12px;
+  padding: 8px;
+  border-radius: 4px;
+  border: 1px solid var(--background-modifier-border);
+  background: var(--background-primary);
+}
+
+.jarvis-agent-mcp-cmd-textarea:focus,
+.jarvis-agent-mcp-env-textarea:focus {
+  border-color: var(--interactive-accent);
+  outline: none;
+}
+
+.jarvis-agent-mcp-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+/* MCP Test Modal */
+.jarvis-agent-mcp-test-modal {
+  width: 500px;
+  max-width: 90vw;
+}
+
+.jarvis-agent-mcp-test-modal .modal-content {
+  padding: 0 20px 20px 20px;
+}
+
+.jarvis-agent-mcp-test-modal .modal-title {
+  padding: 20px 20px 12px 20px;
+  margin: 0 -20px;
+}
+
+.jarvis-agent-mcp-test-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 32px;
+  color: var(--text-muted);
+}
+
+.jarvis-agent-mcp-test-spinner {
+  width: 20px;
+  height: 20px;
+  animation: jarvis-agent-spin 1s linear infinite;
+}
+
+.jarvis-agent-mcp-test-spinner svg {
+  width: 100%;
+  height: 100%;
+}
+
+.jarvis-agent-mcp-test-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  background: var(--background-secondary);
+  border-radius: 6px;
+  margin-bottom: 12px;
+}
+
+.jarvis-agent-mcp-test-icon {
+  display: flex;
+  align-items: center;
+}
+
+.jarvis-agent-mcp-test-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.jarvis-agent-mcp-test-icon.success {
+  color: var(--color-green);
+}
+
+.jarvis-agent-mcp-test-icon.error {
+  color: var(--text-error);
+}
+
+.jarvis-agent-mcp-test-text {
+  font-weight: 500;
+}
+
+.jarvis-agent-mcp-test-error {
+  padding: 10px 12px;
+  background: rgba(var(--color-red-rgb), 0.1);
+  border: 1px solid var(--text-error);
+  border-radius: 6px;
+  color: var(--text-error);
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+.jarvis-agent-mcp-test-tools {
+  margin-bottom: 16px;
+}
+
+.jarvis-agent-mcp-test-tools-header {
+  font-weight: 600;
+  font-size: 13px;
+  margin-bottom: 8px;
+  color: var(--text-muted);
+}
+
+.jarvis-agent-mcp-test-tools-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.jarvis-agent-mcp-test-tool {
+  padding: 10px 12px;
+  background: var(--background-secondary);
+  border-radius: 6px;
+}
+
+.jarvis-agent-mcp-test-tool-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.jarvis-agent-mcp-test-tool-icon {
+  display: flex;
+  align-items: center;
+  color: var(--text-muted);
+}
+
+.jarvis-agent-mcp-test-tool-icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.jarvis-agent-mcp-test-tool-name {
+  font-weight: 500;
+  font-size: 13px;
+}
+
+.jarvis-agent-mcp-test-tool-toggle {
+  margin-left: auto;
+}
+
+.jarvis-agent-mcp-test-tool-toggle .checkbox-container {
+  display: flex;
+  align-items: center;
+}
+
+.jarvis-agent-mcp-test-tool-disabled {
+  opacity: 0.75;
+}
+
+.jarvis-agent-mcp-test-tool-disabled .jarvis-agent-mcp-test-tool-name {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.jarvis-agent-mcp-toggle-all-btn {
+  margin-right: 8px;
+}
+
+.jarvis-agent-mcp-toggle-all-btn.is-destructive {
+  background: rgba(var(--color-red-rgb), 0.1);
+  border-color: rgba(var(--color-red-rgb), 0.3);
+  color: var(--text-error);
+}
+
+.jarvis-agent-mcp-toggle-all-btn.is-destructive:hover {
+  background: rgba(var(--color-red-rgb), 0.2);
+}
+
+.jarvis-agent-mcp-test-tool-desc {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 4px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.jarvis-agent-mcp-test-no-tools {
+  padding: 16px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 13px;
+  background: var(--background-secondary);
+  border-radius: 6px;
+  margin-bottom: 16px;
+}
+
+.jarvis-agent-mcp-test-buttons {
+  display: flex;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+
+/* ============================================
+   modals/fork-target.css
+   ============================================ */
+/* Fork Target Modal */
+.jarvis-agent-fork-target-modal {
+  max-width: 340px;
+}
+
+.jarvis-agent-fork-target-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.jarvis-agent-fork-target-option {
+  padding: 10px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  color: var(--text-normal);
+  font-size: 14px;
+}
+
+.jarvis-agent-fork-target-option:hover {
+  background: var(--background-modifier-hover);
+}
+
+
+/* ============================================
+   settings/base.css
+   ============================================ */
+/* Settings page - remove separator lines from setting items */
+.jarvis-agent-settings .setting-item {
+  border-top: none;
+}
+
+/* Settings section headings (via setHeading()) */
+.jarvis-agent-settings .setting-item-heading {
+  padding-top: 18px;
+  margin-top: 12px;
+  border-top: 1px solid var(--background-modifier-border);
+}
+
+.jarvis-agent-settings .setting-item-heading:first-child {
+  padding-top: 0;
+  margin-top: 0;
+  border-top: none;
+}
+
+.jarvis-agent-settings .setting-item-heading .setting-item-name {
+  font-size: var(--font-ui-medium);
+  font-weight: var(--font-semibold);
+  color: var(--text-normal);
+}
+
+/* Custom section descriptions - align with items */
+.jarvis-agent-sp-settings-desc,
+.jarvis-agent-mcp-settings-desc,
+.jarvis-agent-plugin-settings-desc,
+.jarvis-agent-approved-desc {
+  padding: 0 12px;
+}
+
+/* Unified icon action buttons for settings */
+.jarvis-agent-settings-action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  border-radius: 4px;
+  cursor: pointer;
+  color: var(--text-muted);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.jarvis-agent-settings-action-btn:hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+.jarvis-agent-settings-action-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.jarvis-agent-settings-delete-btn:hover {
+  color: var(--text-error);
+}
+
+/* Hotkey grid - 3 columns */
+.jarvis-agent-hotkey-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px 12px;
+  padding: 4px 0;
+}
+
+.jarvis-agent-hotkey-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.jarvis-agent-hotkey-item:hover {
+  background: var(--background-modifier-hover);
+}
+
+.jarvis-agent-hotkey-name {
+  flex: 1;
+  color: var(--text-normal);
+  font-size: var(--font-ui-small);
+}
+
+.jarvis-agent-hotkey-badge {
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  background: var(--background-modifier-hover);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: var(--font-monospace);
+}
+
+/* Media folder input width */
+.jarvis-agent-settings-media-input {
+  width: 200px;
+}
+
+/* ── Shared settings panel layout (used by slash-settings + agent-settings) ── */
+
+.jarvis-agent-sp-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  padding: 0 12px;
+}
+
+.jarvis-agent-sp-label {
+  font-size: var(--font-ui-small);
+  color: var(--text-muted);
+  font-weight: var(--font-medium);
+}
+
+.jarvis-agent-sp-header-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.jarvis-agent-sp-empty-state {
+  padding: 20px;
+  text-align: center;
+  color: var(--text-muted);
+  background: var(--background-secondary);
+  border-radius: 6px;
+  margin-top: 8px;
+}
+
+.jarvis-agent-sp-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.jarvis-agent-sp-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 12px;
+  background: var(--background-secondary);
+  border-radius: 6px;
+}
+
+.jarvis-agent-sp-item:hover {
+  background: var(--background-modifier-hover);
+}
+
+.jarvis-agent-sp-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.jarvis-agent-sp-item-header {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.jarvis-agent-sp-item-name {
+  font-weight: 600;
+  font-family: var(--font-monospace);
+  color: var(--text-normal);
+}
+
+.jarvis-agent-sp-item-desc {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.jarvis-agent-sp-item-actions {
+  display: flex;
+  gap: 4px;
+  margin-left: 16px;
+  flex-shrink: 0;
+}
+
+.jarvis-agent-sp-advanced-section {
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+  padding: 0 12px;
+  margin: 8px 0;
+}
+
+.jarvis-agent-sp-advanced-summary {
+  cursor: pointer;
+  padding: 8px 0;
+  font-size: var(--font-ui-small);
+  color: var(--text-muted);
+  font-weight: var(--font-medium);
+}
+
+.jarvis-agent-sp-advanced-section[open] .jarvis-agent-sp-advanced-summary {
+  margin-bottom: 4px;
+}
+
+.jarvis-agent-sp-modal .modal-content {
+  max-width: 600px;
+  width: auto;
+}
+
+.jarvis-agent-sp-content-area {
+  width: 100%;
+  font-family: var(--font-monospace);
+  font-size: 13px;
+  padding: 8px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 4px;
+  background: var(--background-primary);
+  color: var(--text-normal);
+  resize: vertical;
+  margin-top: 8px;
+}
+
+.jarvis-agent-sp-content-area:focus {
+  outline: none;
+  border-color: var(--interactive-accent);
+}
+
+.jarvis-agent-sp-modal-buttons {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+  justify-content: flex-end;
+}
+
+
+/* ============================================
+   settings/env-snippets.css
+   ============================================ */
+/* Context Limits Styles */
+.jarvis-agent-context-limits-container {
+  margin-top: 16px;
+}
+
+.jarvis-agent-context-limits-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  margin-top: 16px;
+  padding: 0 12px;
+}
+
+.jarvis-agent-context-limits-label {
+  font-size: var(--font-ui-small);
+  color: var(--text-muted);
+  font-weight: var(--font-medium);
+}
+
+.jarvis-agent-context-limits-desc {
+  font-size: var(--font-ui-smaller);
+  color: var(--text-muted);
+  padding: 0 12px;
+  margin-bottom: 8px;
+}
+
+.jarvis-agent-context-limits-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.jarvis-agent-context-limits-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px;
+  background: var(--background-secondary);
+  border-radius: 6px;
+  transition: background-color 0.2s;
+}
+
+.jarvis-agent-context-limits-item:hover {
+  background: var(--background-modifier-hover);
+}
+
+.jarvis-agent-context-limits-model {
+  font-family: var(--font-monospace);
+  font-size: var(--font-ui-small);
+  color: var(--text-normal);
+  flex: 1;
+  min-width: 0;
+  word-break: break-all;
+}
+
+.jarvis-agent-context-limits-input-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin-left: 16px;
+  flex-shrink: 0;
+}
+
+.jarvis-agent-context-limits-input {
+  width: 80px;
+  padding: 4px 8px;
+  font-size: var(--font-ui-small);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 4px;
+  background: var(--background-primary);
+  color: var(--text-normal);
+}
+
+.jarvis-agent-context-limits-input:focus {
+  border-color: var(--interactive-accent);
+  outline: none;
+}
+
+.jarvis-agent-context-limits-input.jarvis-agent-input-error {
+  border-color: var(--text-error);
+}
+
+.jarvis-agent-context-limit-validation {
+  display: none;
+  font-size: var(--font-ui-smaller);
+  color: var(--text-error);
+  margin-top: 4px;
+}
+
+/* Environment Snippets Styles */
+.jarvis-agent-env-snippets-container {
+  margin-top: 16px;
+}
+
+.jarvis-agent-snippet-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  margin-top: 16px;
+  padding: 0 12px;
+}
+
+.jarvis-agent-snippet-label {
+  font-size: var(--font-ui-small);
+  color: var(--text-muted);
+  font-weight: var(--font-medium);
+}
+
+.jarvis-agent-save-env-btn {
+  padding: 6px 16px;
+  font-size: 13px;
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.jarvis-agent-save-env-btn:hover {
+  opacity: 0.9;
+}
+
+.jarvis-agent-snippet-empty {
+  padding: 20px;
+  text-align: center;
+  color: var(--text-muted);
+  background: var(--background-secondary);
+  border-radius: 6px;
+  margin-top: 8px;
+}
+
+.jarvis-agent-snippet-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.jarvis-agent-snippet-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px;
+  background: var(--background-secondary);
+  border-radius: 6px;
+  transition: background-color 0.2s;
+}
+
+.jarvis-agent-snippet-item:hover {
+  background: var(--background-modifier-hover);
+}
+
+.jarvis-agent-snippet-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.jarvis-agent-snippet-name {
+  font-weight: 600;
+  margin-bottom: 4px;
+  word-break: break-word;
+}
+
+.jarvis-agent-snippet-description {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.jarvis-agent-snippet-actions {
+  display: flex;
+  gap: 4px;
+  margin-left: 16px;
+  flex-shrink: 0;
+}
+
+.jarvis-agent-restore-snippet-btn {
+  padding: 4px 12px;
+  font-size: 12px;
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.jarvis-agent-restore-snippet-btn:hover {
+  opacity: 0.9;
+}
+
+.jarvis-agent-edit-snippet-btn {
+  padding: 4px 12px;
+  font-size: 12px;
+  background: var(--background-modifier-border);
+  color: var(--text-normal);
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.jarvis-agent-edit-snippet-btn:hover {
+  background: var(--background-modifier-border-hover);
+}
+
+.jarvis-agent-delete-snippet-btn {
+  padding: 4px 12px;
+  font-size: 12px;
+  background: var(--background-modifier-error);
+  color: var(--text-on-accent);
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.jarvis-agent-delete-snippet-btn:hover {
+  opacity: 0.9;
+}
+
+/* Env Snippet Modal */
+.jarvis-agent-env-snippet-modal .modal-content {
+  max-width: 550px;
+  width: 550px;
+  padding: 16px;
+}
+
+.jarvis-agent-env-snippet-modal h2 {
+  margin: 0 0 16px 0;
+}
+
+.jarvis-agent-env-snippet-modal .setting-item {
+  padding: 8px 0;
+  margin: 0;
+}
+
+.jarvis-agent-env-snippet-modal .setting-item-info {
+  margin-bottom: 4px;
+}
+
+/* Full-width env vars textarea setting */
+.jarvis-agent-env-snippet-setting {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.jarvis-agent-env-snippet-setting .setting-item-info {
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+.jarvis-agent-env-snippet-control {
+  width: 100%;
+}
+
+.jarvis-agent-env-snippet-control textarea {
+  width: 100%;
+  min-width: 100%;
+  font-family: var(--font-monospace);
+  font-size: 12px;
+  resize: vertical;
+}
+
+.jarvis-agent-snippet-preview {
+  margin: 8px 0;
+  padding: 6px;
+  background: var(--background-secondary);
+  border-radius: 6px;
+}
+
+.jarvis-agent-env-preview {
+  background: var(--background-primary);
+  padding: 6px;
+  border-radius: 4px;
+  font-family: var(--font-monospace);
+  font-size: 11px;
+  line-height: 1.3;
+  white-space: pre-wrap;
+  word-break: break-all;
+  color: var(--text-muted);
+  max-height: 120px;
+  overflow-y: auto;
+  margin: 0;
+}
+
+.jarvis-agent-snippet-buttons {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+  justify-content: flex-end;
+}
+
+.jarvis-agent-cancel-btn,
+.jarvis-agent-save-btn {
+  padding: 6px 16px;
+  font-size: 13px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.jarvis-agent-cancel-btn {
+  background: var(--background-modifier-border);
+  color: var(--text-normal);
+}
+
+.jarvis-agent-cancel-btn:hover {
+  background: var(--background-modifier-border-hover);
+}
+
+.jarvis-agent-save-btn {
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+}
+
+.jarvis-agent-save-btn:hover {
+  opacity: 0.9;
+}
+
+/* Context limits section in snippet modal */
+.jarvis-agent-snippet-context-limits {
+  margin-top: 1em;
+}
+
+.jarvis-agent-snippet-context-limits .setting-item-description {
+  margin-bottom: 0.5em;
+}
+
+.jarvis-agent-snippet-limit-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  margin-bottom: 0.25em;
+}
+
+.jarvis-agent-snippet-limit-model {
+  font-family: var(--font-monospace);
+  font-size: var(--font-ui-small);
+}
+
+.jarvis-agent-snippet-limit-spacer {
+  flex: 1;
+}
+
+.jarvis-agent-snippet-limit-input {
+  width: 80px;
+}
+
+
+/* ============================================
+   settings/slash-settings.css
+   ============================================ */
+/* Slash Command Settings — unique rules only (shared layout in base.css .jarvis-agent-sp-*) */
+
+.jarvis-agent-slash-item-hint {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.jarvis-agent-slash-item-badge {
+  font-size: 10px;
+  padding: 2px 6px;
+  background: var(--background-modifier-border);
+  border-radius: 4px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+
+/* ============================================
+   settings/mcp-settings.css
+   ============================================ */
+/* MCP Server Settings */
+.jarvis-agent-mcp-settings-desc {
+  margin-bottom: 12px;
+}
+
+.jarvis-agent-mcp-container {
+  margin-top: 8px;
+}
+
+.jarvis-agent-mcp-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  padding: 0 12px;
+}
+
+.jarvis-agent-mcp-label {
+  font-size: var(--font-ui-small);
+  color: var(--text-muted);
+  font-weight: var(--font-medium);
+}
+
+.jarvis-agent-mcp-add-container {
+  position: relative;
+}
+
+.jarvis-agent-add-mcp-btn {
+  padding: 4px 12px;
+  border-radius: 4px;
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+  font-size: 12px;
+  cursor: pointer;
+  border: none;
+}
+
+.jarvis-agent-add-mcp-btn:hover {
+  background: var(--interactive-accent-hover);
+}
+
+.jarvis-agent-mcp-add-dropdown {
+  display: none;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 4px;
+  min-width: 180px;
+  background-color: var(--modal-background, var(--background-primary));
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  z-index: 100;
+  overflow: hidden;
+}
+
+.jarvis-agent-mcp-add-dropdown.is-visible {
+  display: block;
+}
+
+.jarvis-agent-mcp-add-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--text-normal);
+}
+
+.jarvis-agent-mcp-add-option:hover {
+  background: var(--background-modifier-hover);
+}
+
+.jarvis-agent-mcp-add-option-icon {
+  display: flex;
+  align-items: center;
+  color: var(--text-muted);
+}
+
+.jarvis-agent-mcp-add-option-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.jarvis-agent-mcp-empty {
+  padding: 16px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 13px;
+  background: var(--background-secondary);
+  border-radius: 6px;
+}
+
+.jarvis-agent-mcp-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.jarvis-agent-mcp-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--background-secondary);
+  border-radius: 6px;
+  transition: background 0.15s ease;
+}
+
+.jarvis-agent-mcp-item:hover {
+  background: var(--background-modifier-hover);
+}
+
+.jarvis-agent-mcp-item-disabled {
+  opacity: 0.6;
+}
+
+.jarvis-agent-mcp-status {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+
+.jarvis-agent-mcp-status-enabled {
+  background: var(--color-green);
+}
+
+.jarvis-agent-mcp-status-disabled {
+  background: var(--text-muted);
+}
+
+.jarvis-agent-mcp-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.jarvis-agent-mcp-name-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.jarvis-agent-mcp-name {
+  font-weight: 600;
+}
+
+.jarvis-agent-mcp-type-badge {
+  font-size: 10px;
+  padding: 2px 6px;
+  background: var(--background-modifier-border);
+  border-radius: 4px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.jarvis-agent-mcp-context-saving-badge {
+  font-size: 11px;
+  padding: 2px 6px;
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.jarvis-agent-mcp-preview {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.jarvis-agent-mcp-actions {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.jarvis-agent-mcp-action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  border-radius: 4px;
+  cursor: pointer;
+  color: var(--text-muted);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.jarvis-agent-mcp-action-btn:hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+.jarvis-agent-mcp-action-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.jarvis-agent-mcp-delete-btn:hover {
+  color: var(--text-error);
+}
+
+
+/* ============================================
+   settings/plugin-settings.css
+   ============================================ */
+/* Plugin Settings */
+.jarvis-agent-plugin-settings-desc {
+  margin-bottom: 12px;
+}
+
+.jarvis-agent-plugins-container {
+  margin-top: 8px;
+}
+
+.jarvis-agent-plugin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  padding: 0 12px;
+}
+
+.jarvis-agent-plugin-label {
+  font-size: var(--font-ui-small);
+  color: var(--text-muted);
+  font-weight: var(--font-medium);
+}
+
+.jarvis-agent-plugin-empty {
+  padding: 16px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 13px;
+  background: var(--background-secondary);
+  border-radius: 6px;
+}
+
+.jarvis-agent-plugin-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.jarvis-agent-plugin-section-header {
+  font-size: 11px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  padding: 8px 12px 4px;
+  font-weight: 600;
+}
+
+.jarvis-agent-plugin-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--background-secondary);
+  border-radius: 6px;
+  transition: background 0.15s ease;
+}
+
+.jarvis-agent-plugin-item:hover {
+  background: var(--background-modifier-hover);
+}
+
+.jarvis-agent-plugin-item-disabled {
+  opacity: 0.6;
+}
+
+.jarvis-agent-plugin-item-error {
+  opacity: 0.8;
+}
+
+.jarvis-agent-plugin-status {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+
+.jarvis-agent-plugin-status-enabled {
+  background: var(--color-green);
+}
+
+.jarvis-agent-plugin-status-disabled {
+  background: var(--text-muted);
+}
+
+.jarvis-agent-plugin-status-error {
+  background: var(--text-error);
+}
+
+.jarvis-agent-plugin-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.jarvis-agent-plugin-name-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.jarvis-agent-plugin-name {
+  font-weight: 600;
+}
+
+.jarvis-agent-plugin-version-badge {
+  font-size: 10px;
+  padding: 2px 6px;
+  background: var(--background-modifier-border);
+  border-radius: 4px;
+  color: var(--text-muted);
+}
+
+.jarvis-agent-plugin-error-badge {
+  font-size: 10px;
+  padding: 2px 6px;
+  background: var(--text-error);
+  color: var(--text-on-accent);
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+
+.jarvis-agent-plugin-preview {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.jarvis-agent-plugin-preview-error {
+  color: var(--text-error);
+}
+
+.jarvis-agent-plugin-actions {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.jarvis-agent-plugin-action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  border-radius: 4px;
+  cursor: pointer;
+  color: var(--text-muted);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.jarvis-agent-plugin-action-btn:hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+.jarvis-agent-plugin-action-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+
+/* ============================================
+   settings/agent-settings.css
+   ============================================ */
+/* Agent Settings — all structural rules live in base.css .jarvis-agent-sp-* */
+/* This file is kept as a placeholder for future agent-specific overrides. */
+
+
+/* ============================================
+   accessibility.css
+   ============================================ */
+/* Accessibility - Focus Visible Styles */
+
+/* outline + offset + border-radius */
+.jarvis-agent-tool-header:focus-visible,
+.jarvis-agent-thinking-header:focus-visible,
+.jarvis-agent-subagent-header:focus-visible,
+.jarvis-agent-header-btn:focus-visible,
+.jarvis-agent-model-btn:focus-visible,
+.jarvis-agent-thinking-current:focus-visible {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* outline + offset only */
+.jarvis-agent-action-btn:focus-visible,
+.jarvis-agent-toggle-switch:focus-visible,
+.jarvis-agent-file-chip:focus-visible,
+.jarvis-agent-image-chip:focus-visible,
+.jarvis-agent-file-chip-remove:focus-visible,
+.jarvis-agent-image-remove:focus-visible,
+.jarvis-agent-image-modal-close:focus-visible,
+.jarvis-agent-approved-remove-btn:focus-visible,
+.jarvis-agent-save-env-btn:focus-visible,
+.jarvis-agent-restore-snippet-btn:focus-visible,
+.jarvis-agent-edit-snippet-btn:focus-visible,
+.jarvis-agent-delete-snippet-btn:focus-visible,
+.jarvis-agent-cancel-btn:focus-visible,
+.jarvis-agent-save-btn:focus-visible,
+.jarvis-agent-code-lang-label:focus-visible {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: 2px;
+}
+
+/* outline + negative offset + border-radius */
+.jarvis-agent-history-item-content:focus-visible {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: -2px;
+  border-radius: 4px;
+}

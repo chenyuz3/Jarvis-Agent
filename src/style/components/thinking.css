@@ -1,0 +1,88 @@
+.jarvis-agent-thinking {
+  color: var(--jarvis-agent-brand);
+  font-style: italic;
+  padding: 4px 0;
+  text-align: start;
+  animation: thinking-pulse 1.5s ease-in-out infinite;
+}
+
+.jarvis-agent-thinking.jarvis-agent-thinking--compact {
+  color: var(--jarvis-agent-compact);
+}
+
+.jarvis-agent-thinking-hint {
+  color: var(--text-muted);
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+}
+
+.jarvis-agent-thinking-block {
+  margin: 8px 0;
+}
+
+.jarvis-agent-text-block+.jarvis-agent-thinking-block {
+  margin-top: 8px;
+}
+
+.jarvis-agent-thinking-block+.jarvis-agent-text-block {
+  margin-top: 8px;
+}
+
+.jarvis-agent-thinking-block+.jarvis-agent-tool-call {
+  margin-top: 8px;
+}
+
+.jarvis-agent-tool-call+.jarvis-agent-thinking-block {
+  margin-top: 8px;
+}
+
+.jarvis-agent-thinking-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.jarvis-agent-thinking-label {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--jarvis-agent-brand);
+}
+
+/* Thinking block content - tree-branch style */
+.jarvis-agent-thinking-content {
+  padding: 4px 0;
+  padding-inline-start: 24px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-muted);
+  max-height: 400px;
+  overflow-y: auto;
+  border-inline-start: 2px solid var(--background-modifier-border);
+  margin-inline-start: 7px;
+}
+
+.jarvis-agent-thinking-content p {
+  margin: 0 0 8px 0;
+}
+
+.jarvis-agent-thinking-content p:last-child {
+  margin-bottom: 0;
+}
+
+.jarvis-agent-thinking-content .jarvis-agent-code-wrapper {
+  margin: 8px 0;
+}
+
+.jarvis-agent-thinking-content .jarvis-agent-code-wrapper pre {
+  padding: 8px 10px;
+  border-radius: 4px;
+}
+
+.jarvis-agent-thinking-content code {
+  font-family: var(--font-monospace);
+  font-size: 12px;
+}
